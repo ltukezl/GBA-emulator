@@ -1,6 +1,5 @@
 .vs
 .vscode
 TestBinaries/*
-TestBinaries/*
 *.BIOS
 *.ttf

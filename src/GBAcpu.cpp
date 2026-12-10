@@ -178,9 +178,9 @@ int main(int argc, char* args[])
     // const std::string game =
     //    ROOT_PATH "/TestBinaries/armwrestler-gba-fixed.gba";
     //       const std::string game = ROOT_PATH"/TestBinaries/thumb.gba";
-    const std::string game = ROOT_PATH "/TestBinaries/program6.bin";
+    // const std::string game = ROOT_PATH "/TestBinaries/program6.bin";
     // const std::string game = ROOT_PATH "/TestBinaries/tonc/bigmap.gba";
-    // const std::string game = ROOT_PATH "/TestBinaries/tonc/irq_demo.gba";
+    const std::string game = ROOT_PATH "/TestBinaries/tonc/irq_demo.gba";
     // const std::string game = ROOT_PATH "/TestBinaries/tonc/prio_demo.gba";
     //  const std::string game = ROOT_PATH "/TestBinaries/castlevania.gba";
 
@@ -191,7 +191,6 @@ int main(int argc, char* args[])
     step = true;
 
     sf::Clock clock{};
-    bool debug = false;
     while (true) {
         uint32_t& ProgramCounter = r[TRegisters::EProgramCounter];
 #if DISASSEMBLER_VIEWER

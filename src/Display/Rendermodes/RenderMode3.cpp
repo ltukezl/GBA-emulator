@@ -21,3 +21,20 @@ void RenderMode3::draw(finalImageColored& img, const uint32_t line)
         startAddr += 2;
     }
 }
+
+void RenderMode3::draw(finalImageColored& img,
+                       const uint32_t y,
+                       const uint32_t x)
+{
+    uint32_t startAddr = y * 240 * 2 + x;
+
+    ColorPaletteRam* colorPaletteRam = (ColorPaletteRam*)&vram[startAddr];
+    uint32_t redScaled = colorPaletteRam->red * _scalar;
+    uint32_t greenScaled = colorPaletteRam->green * _scalar;
+    uint32_t blueScaled = colorPaletteRam->blue * _scalar;
+    img[y][x].r = redScaled;
+    img[y][x].b = blueScaled;
+    img[y][x].g = greenScaled;
+    img[y][x].a = 255;
+    startAddr += 2;
+}

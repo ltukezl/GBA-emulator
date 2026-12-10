@@ -13,4 +13,6 @@ private:
 public:
     RenderMode3(finalImageColored& imageBG) : m_finalBg{imageBG} {}
     static void draw(finalImageColored& img, const uint32_t line);
+    static void
+    draw(finalImageColored& img, const uint32_t y, const uint32_t x);
 };

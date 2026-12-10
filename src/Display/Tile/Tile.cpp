@@ -57,16 +57,16 @@ const Tile::GBATile& Tile::create(const uint8_t paletteNum,
     const auto vcmp = _mm256_cmpeq_epi32(wholeCurrentPalette, m_lastPalette);
     const uint32_t cmp_mask = _mm256_movemask_epi8(vcmp);
     const bool result = (cmp_mask == 0xffff'ffff);
-    // if (!vram.m_observer.checkAccessed(m_idx) and result) {
-    //     if (flipV == true && flipH == false) {
-    //         return m_tileV;
-    //     } else if (flipV == false && flipH == true) {
-    //         return m_tileH;
-    //     } else if (flipV == true && flipH == true) {
-    //         return m_tileHV;
-    //     }
-    //     return m_tile;
-    // }
+    if (!vram.m_observer.checkAccessed(m_idx) and result) {
+        if (flipV == true && flipH == false) {
+            return m_tileV;
+        } else if (flipV == false && flipH == true) {
+            return m_tileH;
+        } else if (flipV == true && flipH == true) {
+            return m_tileHV;
+        }
+        return m_tile;
+    }
     m_lastPalette = wholeCurrentPalette;
     vram.m_observer.clearAccessed(m_idx);
     // load row of nibble offsets

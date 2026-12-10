@@ -31,10 +31,8 @@ public:
         return std::strong_ordering::greater;
     }
 
-    void draw_text_mode(finalImageColored& img,
-                        const uint32_t line,
-                        const bool first) const
-    { TextMode::draw(img, 2 * m_bg, line, false); }
+    void draw_text_mode(finalImageColored& img, const uint32_t line) const
+    { TextMode::draw(img, 2 * m_bg, line); }
 
     bool is_enabled() const
     {

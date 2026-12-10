@@ -20,21 +20,16 @@ void RgbaPalette::updatePalette()
         paletteColorArray.paletteColorArray_linear[i].r = redScaled;
         paletteColorArray.paletteColorArray_linear[i].g = greenScaled;
         paletteColorArray.paletteColorArray_linear[i].b = blueScaled;
-        paletteColorArray.paletteColorArray_linear[i].a = 255;
     }
     paletteram.m_accessedPaletteColour.reset();
     paletteram.clearAccess();
 }
 
 RgbaPalette::GBAColor RgbaPalette::colorFromIndex(const uint32_t index) const
-{
-    return paletteColorArray.paletteColorArray_linear[index];
-}
+{ return paletteColorArray.paletteColorArray_linear[index]; }
 RgbaPalette::GBAColor RgbaPalette::colorFromIndex(const uint32_t y,
                                                   const uint32_t x) const
-{
-    return paletteColorArray.paletteColorArray_2D[y][x];
-}
+{ return paletteColorArray.paletteColorArray_2D[y][x]; }
 
 const uint8_t* RgbaPalette::getPalette()
 {

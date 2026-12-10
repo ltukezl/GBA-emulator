@@ -65,7 +65,7 @@ public:
                 if (std::holds_alternative<const BGLayer*>(drawable)) {
                     auto bg_layer = std::get<const BGLayer*>(drawable);
                     if (bg_layer->is_enabled()) {
-                        bg_layer->draw_text_mode(*m_game_pixels, LYC, false);
+                        bg_layer->draw_text_mode(*m_game_pixels, LYC);
                     }
                 }
             }
