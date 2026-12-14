@@ -20,6 +20,7 @@
 #include "cplusplusRewrite/HwRegisters.h"
 #include "Display/BGViewer.hpp"
 #include "Display/GameDisplay.hpp"
+#include "Display/MemoryViewer.h"
 #include "Display/SpriteViewer.hpp"
 #include "Display/VideoCycleCounter.hpp"
 #include "Gba-Graphics/Palette/RgbaPalette.h"
@@ -28,7 +29,7 @@
 #include "Memory/memoryMappedIO.h"
 
 #define BIOS_START 0
-#define MEMORY_VIEWER 0
+#define MEMORY_VIEWER 1
 #define PALETTE_VIEWER 0
 #define DISASSEMBLER_VIEWER 1
 #define SPRITE_VIEWER 1
@@ -178,9 +179,9 @@ int main(int argc, char* args[])
     // const std::string game =
     //    ROOT_PATH "/TestBinaries/armwrestler-gba-fixed.gba";
     //       const std::string game = ROOT_PATH"/TestBinaries/thumb.gba";
-    // const std::string game = ROOT_PATH "/TestBinaries/program6.bin";
+    const std::string game = ROOT_PATH "/TestBinaries/program6.bin";
     // const std::string game = ROOT_PATH "/TestBinaries/tonc/bigmap.gba";
-    const std::string game = ROOT_PATH "/TestBinaries/tonc/irq_demo.gba";
+    // const std::string game = ROOT_PATH "/TestBinaries/tonc/irq_demo.gba";
     // const std::string game = ROOT_PATH "/TestBinaries/tonc/prio_demo.gba";
     //  const std::string game = ROOT_PATH "/TestBinaries/castlevania.gba";
 

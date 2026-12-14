@@ -93,71 +93,58 @@ void MemoryViewer::renderMemory()
 
 void MemoryViewer::handleEvents()
 {
-    /*
-    sf::Event event;
-    while (m_display->pollEvent(event))
-    {
-        if (event.type == sf::Event::MouseButtonReleased) {
-            uint32_t Mx = sf::Mouse::getPosition(*m_display).x;
-            uint32_t My = sf::Mouse::getPosition(*m_display).y;
-            if (My < 63) {
-                m_selectIndex = Mx / 63;
-                m_memAddressStartOffset = 0;
-                m_input = "";
-            }
-        }
+    const auto onClose = [this](const sf::Event::Closed&) {
+        m_display->close();
+    };
 
-        if (event.type == sf::Event::MouseWheelMoved)
-        {
-            if (event.mouseWheel.delta <= -1)
-            {
+    const auto onMouseRelease = [this](const sf::Event::MouseButtonReleased&) {
+        uint32_t Mx = sf::Mouse::getPosition(*m_display).x;
+        uint32_t My = sf::Mouse::getPosition(*m_display).y;
+        if (My < 63) {
+            m_selectIndex = Mx / 63;
+            m_memAddressStartOffset = 0;
+            m_input = "";
+        }
+    };
+
+    const auto onMouseWheelMove =
+        [this](const sf::Event::MouseWheelScrolled& event) {
+            if (event.delta <= -1) {
                 m_memAddressStartOffset += 0x30;
             }
-            if (event.mouseWheel.delta >= 1)
-            {
+            if (event.delta >= 1) {
                 if (m_memAddressStartOffset >= 0x30) {
                     m_memAddressStartOffset -= 0x30;
                 }
             }
+        };
+
+    const auto onTextEntered = [this](const sf::Event::TextEntered& event) {
+        if (m_input.size() > 7) {
+        } else if (event.unicode > 0x2f && event.unicode < 0x3a) {
+            m_input += static_cast<char>(event.unicode);
+            std::cout << m_input << "\n";
+        } else if (event.unicode > 0x60 && event.unicode < 0x67) {
+            m_input += static_cast<char>(event.unicode);
+            std::cout << m_input << "\n";
+        }
+    };
+
+    const auto onKeyEntered = [this](const sf::Event::KeyPressed& event) {
+        if (event.code == sf::Keyboard::Key::Enter) {
+            m_memAddressStartOffset = std::stoul(m_input, nullptr, 16);
+            m_input = "";
+            std::cout << m_input << "\n";
         }
 
-        if (event.type == sf::Event::Closed)
-            m_display->close();
-
-        if (event.type == sf::Event::TextEntered) {
-            if (m_input.size() > 7) {}
-            else if(event.text.unicode > 0x2f && event.text.unicode < 0x3a) {
-                m_input += static_cast<char>(event.text.unicode);
-                std::cout << m_input << "\n";
+        if (event.code == sf::Keyboard::Key::Backspace) {
+            if (m_input.size() > 0) {
+                m_input = m_input.substr(0, m_input.size() - 1);
             }
-            else if (event.text.unicode > 0x60 && event.text.unicode < 0x67) {
-                m_input += static_cast<char>(event.text.unicode);
-                std::cout << m_input << "\n";
-            }
+            std::cout << m_input << "\n";
         }
+    };
 
-        if (event.type == sf::Event::KeyPressed)
-        {
-            if (event.key.code == sf::Keyboard::Enter)
-            {
-                m_memAddressStartOffset = std::stoul(m_input, nullptr, 16);
-                m_input = "";
-                std::cout << m_input << "\n";
-            }
-
-            if (event.key.code == sf::Keyboard::Backspace)
-            {
-                if (m_input.size() > 0) {
-                    m_input = m_input.substr(0, m_input.size() - 1);
-                }
-                std::cout << m_input << "\n";
-            }
-        }
-
-        else if (event.type == sf::Event::KeyReleased)
-        {
-
-        }
-    }
-    */
+    m_display->handleEvents(onClose, onMouseRelease, onMouseWheelMove,
+                            onTextEntered, onKeyEntered);
 }
