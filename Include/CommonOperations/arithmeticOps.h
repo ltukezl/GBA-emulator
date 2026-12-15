@@ -1,17 +1,17 @@
 #ifndef ARITHMETICOPS_H
 #define ARITHMETICOPS_H
 
-void negative(int result);
+void negative(const int result);
 
-void zero(int result);
+void zero(const int result);
 
-void addCarry(int operand1, int operand2, int result);
+void addCarry(const int operand1, const int operand2, const int result);
 
-void addOverflow(int operand1, int operand2, int result);
+void addOverflow(const int operand1, const int operand2, const int result);
 
-void subCarry(int operand1, int operand2, int result);
+void subCarry(const int operand1, const int operand2, const int result);
 
-void subOverflow(int operand1, int operand2, int result);
+void subOverflow(const int operand1, const int operand2, const int result);
 
 void Sub(int& saveTo, int operand1, int operand2);
 

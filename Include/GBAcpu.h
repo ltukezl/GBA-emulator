@@ -27,7 +27,7 @@ extern uint8_t WS1Second[2];
 extern uint8_t WS2Second[2];
 
 template<int start>
-int signExtend(int value)
+int signExtend(const int value)
 {
     const int m = 1U << (start - 1); // bitextend hack
     const int r = (value ^ m) - m;

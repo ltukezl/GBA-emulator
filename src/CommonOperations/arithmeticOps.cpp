@@ -2,17 +2,17 @@
 
 #include "GBAcpu.h"
 
-void negative(int result)
+void negative(const int result)
 {
     r.m_cpsr.negative = result < 0;
 }
 
-void zero(int result)
+void zero(const int result)
 {
     r.m_cpsr.zero = result == 0;
 }
 
-void addCarry(int operand1, int operand2, int result)
+void addCarry(const int operand1, const int operand2, const int result)
 {
     const auto a = static_cast<uint64_t>(static_cast<uint32_t>(operand1));
     const auto b = static_cast<uint64_t>(static_cast<uint32_t>(operand2));
@@ -21,7 +21,7 @@ void addCarry(int operand1, int operand2, int result)
     r.m_cpsr.carry = (c >> 32) & 1;
 }
 
-void addOverflow(int operand1, int operand2, int result)
+void addOverflow(const int operand1, const int operand2, const int result)
 {
     r.m_cpsr.overflow =
         ((operand1 & operand2 & ~result) | (~operand1 & ~operand2 & result)) >>
@@ -29,7 +29,7 @@ void addOverflow(int operand1, int operand2, int result)
         1;
 }
 
-void subCarry(int operand1, int operand2, int result)
+void subCarry(const int operand1, const int operand2, const int result)
 {
     r.m_cpsr.carry = ((operand1 & ~operand2) | (operand1 & ~result) |
                       (~operand2 & ~result)) >>
@@ -37,7 +37,7 @@ void subCarry(int operand1, int operand2, int result)
         1;
 }
 
-void subOverflow(int operand1, int operand2, int result)
+void subOverflow(const int operand1, const int operand2, const int result)
 {
     r.m_cpsr.overflow =
         ((~operand1 & operand2 & result) | (operand1 & ~operand2 & ~result)) >>

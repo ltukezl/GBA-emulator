@@ -37,7 +37,7 @@ public:
         }
     }
     void updatePalette();
-    const uint8_t* getPalette();
+    const uint8_t* getPalette() const;
     GBAColor colorFromIndex(const uint32_t index) const;
     GBAColor colorFromIndex(const uint32_t y, const uint32_t x) const;
 

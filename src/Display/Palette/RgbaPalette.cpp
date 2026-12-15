@@ -31,7 +31,7 @@ RgbaPalette::GBAColor RgbaPalette::colorFromIndex(const uint32_t y,
                                                   const uint32_t x) const
 { return paletteColorArray.paletteColorArray_2D[y][x]; }
 
-const uint8_t* RgbaPalette::getPalette()
+const uint8_t* RgbaPalette::getPalette() const
 {
     return reinterpret_cast<const uint8_t*>(
         paletteColorArray.paletteColorArray_linear.data());

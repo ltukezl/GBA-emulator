@@ -12,7 +12,7 @@ public:
     void clearAccessed(const MemoryAddress address)
     { m_tilesetAccessed[address.address / 32] = false; }
 
-    bool checkAccessed(const MemoryAddress address)
+    bool checkAccessed(const MemoryAddress address) const
     { return m_tilesetAccessed[address.address / 32]; }
 
     void setAll() { m_tilesetAccessed.set(); }

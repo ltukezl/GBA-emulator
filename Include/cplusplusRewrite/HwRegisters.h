@@ -66,7 +66,7 @@ union CPSR_t
     CPSR_t(const uint32_t value) : val{value} {}
     CPSR_t() = default;
 
-    void updateAll(uint32_t newVal)
+    void updateAll(const uint32_t newVal)
     {
         if (mode == CpuModes_t::EUSR) {
             updateFlags(newVal);
@@ -75,7 +75,7 @@ union CPSR_t
         }
     }
 
-    void updateFlags(uint32_t newVal)
+    void updateFlags(const uint32_t newVal)
     {
         CPSR_t tmp = {};
         tmp.val = newVal;

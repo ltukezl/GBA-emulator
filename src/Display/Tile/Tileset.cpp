@@ -23,7 +23,7 @@ void Tileset::update()
     */
 }
 
-uint8_t* Tileset::getTileset(bool is8bit)
+uint8_t* Tileset::getTileset(const bool is8bit) const
 {
     /*
     uint32_t startAddr = 0;
@@ -55,13 +55,13 @@ uint8_t* Tileset::getTileset(bool is8bit)
 Tile::GBATile Tileset::getTile(const uint8_t y,
                                const uint8_t x,
                                const uint8_t palette,
-                               const bool is8Bit)
+                               const bool is8Bit) const
 {
     // return tileset.grid[y][x].getTile(is8Bit, palette);
 }
 
 Tile::GBATile
-Tileset::getTile(const uint32_t index, const uint8_t palette, const bool is8Bit)
+Tileset::getTile(const uint32_t index, const uint8_t palette, const bool is8Bit) const
 {
     // return tileset.linear[index].getTile(is8Bit, palette);
 }

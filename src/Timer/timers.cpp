@@ -40,7 +40,7 @@ bool timerReloadWrite(uint32_t addr, uint32_t val)
     return true;
 }
 
-bool reloadCounter(uint32_t addr, uint32_t val)
+bool reloadCounter(const uint32_t addr, const uint32_t val)
 {
     union TIMERCNT oldReg;
     union TIMERCNT newReg;
@@ -62,7 +62,7 @@ bool reloadCounter(uint32_t addr, uint32_t val)
     return false;
 }
 
-void updateTimers(uint64_t cycles)
+void updateTimers(const uint64_t cycles)
 {
 
     for (int i = 0; i < 4; i++) {

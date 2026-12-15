@@ -26,7 +26,7 @@ void interruptController()
 bool timerCountHappened[4] = {};
 uint64_t timerCount[4] = {};
 
-void HWInterrupts(uint64_t cycles)
+void HWInterrupts(const uint64_t cycles)
 {
     // DURING IRQ
 #if ENABLED

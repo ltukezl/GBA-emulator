@@ -25,11 +25,11 @@ public:
     Tileset_t tileset{std::make_index_sequence<32 * 64>{}};
 
     void update();
-    uint8_t* getTileset(const bool is8bit);
+    uint8_t* getTileset(const bool is8bit) const;
     Tile::GBATile getTile(const uint8_t y,
                           const uint8_t x,
                           const uint8_t palette,
-                          const bool is8Bit);
+                          const bool is8Bit) const;
     Tile::GBATile
-    getTile(const uint32_t index, const uint8_t palette, const bool is8Bit);
+    getTile(const uint32_t index, const uint8_t palette, const bool is8Bit) const;
 };

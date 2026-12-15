@@ -1,6 +1,6 @@
 #ifndef ARMOPCODES
 #define ARMOPCODES
 
-void ARMExecute(int);
+void ARMExecute(const int);
 
 #endif // ARMOPCODES

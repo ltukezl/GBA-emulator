@@ -39,7 +39,7 @@ public:
 
     void draw();
 
-    void drawLine(uint8_t& LYC)
+    void drawLine(const uint8_t& LYC)
     {
         if (LYC == 0) {
             for (auto& row: *m_game_pixels) {

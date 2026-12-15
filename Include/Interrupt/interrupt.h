@@ -2,4 +2,4 @@
 
 void interruptController();
 
-void HWInterrupts(uint64_t);
+void HWInterrupts(const uint64_t);

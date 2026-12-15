@@ -96,19 +96,19 @@ class IMemoryArea
 {
 public:
     template<typename... T>
-    auto read8(const T... params)
+    auto read8(const T... params) const
     {
         return get()->read8_impl(params...);
     }
 
     template<typename... T>
-    auto read16(const T... params)
+    auto read16(const T... params) const
     {
         return get()->read16_impl(params...);
     }
 
     template<typename... T>
-    auto read32(const T... params)
+    auto read32(const T... params) const
     {
         return get()->read32_impl(params...);
     }
@@ -137,20 +137,26 @@ public:
     void clearAccess() { m_accessed = false; }
 
     template<typename T>
-    constexpr T& as(const uint32_t addr)
+    constexpr T& as(const uint32_t addr) const
     {
         return *reinterpret_cast<T*>(get()->m_memoryArea.data() + addr);
     }
 
-    constexpr uint8_t* getMemoryPtr() { return get()->m_memoryArea.data(); }
+    constexpr uint8_t* getMemoryPtr() const
+    {
+        return get()->m_memoryArea.data();
+    }
 
     bool m_accessed = true;
 
-    constexpr auto& operator[](const uint32_t offset)
+    constexpr auto& operator[](const uint32_t offset) const
     {
         return getMemoryPtr()[offset];
     }
 
 private:
-    constexpr Derived* get() { return static_cast<Derived*>(this); }
+    constexpr Derived* get() const
+    {
+        return const_cast<Derived*>(static_cast<const Derived*>(this));
+    }
 };

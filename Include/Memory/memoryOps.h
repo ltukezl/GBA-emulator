@@ -28,21 +28,21 @@ extern std::array<unsigned char*, 16> memoryLayout;
 void DmaIncreasing(uint32_t dmaNumber,
                    MemoryAddress destination,
                    MemoryAddress source,
-                   uint32_t size);
+                   const uint32_t size);
 
-void rawWrite16(uint8_t* arr, uint32_t addr, uint16_t val);
-void rawWrite32(uint8_t* arr, uint32_t addr, uint32_t val);
+void rawWrite16(uint8_t* arr, const uint32_t addr, const uint16_t val);
+void rawWrite32(uint8_t* arr, const uint32_t addr, const uint32_t val);
 
-uint8_t rawLoad8(uint8_t* arr, uint32_t addr);
-uint16_t rawLoad16(uint8_t* arr, uint32_t addr);
-uint32_t rawLoad32(uint8_t* arr, uint32_t addr);
+uint8_t rawLoad8(const uint8_t* arr, const uint32_t addr);
+uint16_t rawLoad16(const uint8_t* arr, const uint32_t addr);
+uint32_t rawLoad32(const uint8_t* arr, const uint32_t addr);
 
-uint8_t loadFromAddress(uint32_t addr, bool free = false);
-uint32_t loadFromAddress16(uint32_t addr, bool free = false);
-uint32_t loadFromAddress32(uint32_t addr, bool free = false);
+uint8_t loadFromAddress(uint32_t addr, const bool free = false);
+uint32_t loadFromAddress16(uint32_t addr, const bool free = false);
+uint32_t loadFromAddress32(uint32_t addr, const bool free = false);
 
-void writeToAddress(uint32_t addr, uint8_t val);
-void writeToAddress16(uint32_t addr, uint16_t val);
-void writeToAddress32(uint32_t addr, uint32_t val);
+void writeToAddress(const uint32_t addr, const uint8_t val);
+void writeToAddress16(const uint32_t addr, const uint16_t val);
+void writeToAddress32(uint32_t addr, const uint32_t val);
 
 void memoryInits();

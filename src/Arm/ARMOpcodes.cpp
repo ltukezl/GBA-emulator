@@ -89,7 +89,7 @@ static constexpr std::array m_dispatch_table = {[]() consteval {
     return tmp;
 }()};
 
-void ARMExecute(int opCode)
+void ARMExecute(const int opCode)
 {
     // runSingleStepTests_a();
     // return;
