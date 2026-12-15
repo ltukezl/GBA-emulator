@@ -70,27 +70,27 @@ void rawWrite16(uint8_t* arr, uint32_t addr, uint16_t val)
     *asU16 = val;
 }
 
-void rawWrite32(uint8_t* arr, uint32_t addr, uint32_t val)
+void rawWrite32(uint8_t* arr, const uint32_t addr, const uint32_t val)
 {
     uint8_t* place = &arr[addr];
     const auto asU32 = reinterpret_cast<uint32_t*>(place);
     *asU32 = val;
 }
 
-uint8_t rawLoad8(uint8_t* arr, uint32_t addr)
+uint8_t rawLoad8(const uint8_t* arr, const uint32_t addr)
 { return arr[addr]; }
 
-uint16_t rawLoad16(uint8_t* arr, uint32_t addr)
+uint16_t rawLoad16(const uint8_t* arr, const uint32_t addr)
 {
-    uint8_t* place = &arr[addr];
-    const auto asU16 = reinterpret_cast<uint16_t*>(place);
+    const uint8_t* place = &arr[addr];
+    const auto asU16 = reinterpret_cast<const uint16_t*>(place);
     return *asU16;
 }
 
-uint32_t rawLoad32(uint8_t* arr, uint32_t addr)
+uint32_t rawLoad32(const uint8_t* arr, const uint32_t addr)
 {
-    uint8_t* place = &arr[addr];
-    const auto asU32 = reinterpret_cast<uint32_t*>(place);
+    const uint8_t* place = &arr[addr];
+    const auto asU32 = reinterpret_cast<const uint32_t*>(place);
     return *asU32;
 }
 
@@ -126,7 +126,7 @@ uint32_t clampAddress(uint32_t mask, uint32_t address)
 void DmaIncreasing(uint32_t dmaNumber,
                    MemoryAddress destination,
                    MemoryAddress source,
-                   uint32_t size)
+                   const uint32_t size)
 {
     if (destination.mask == EPaletteRAM) {
         vram.m_observer.setAll();
@@ -156,7 +156,7 @@ void DmaIncreasing(uint32_t dmaNumber,
     }
 }
 
-void writeToAddress(uint32_t address, uint8_t value)
+void writeToAddress(const uint32_t address, const uint8_t value)
 {
     const MemoryAddress memDecoder{address};
 
@@ -211,7 +211,7 @@ void writeToAddress(uint32_t address, uint8_t value)
     }
 }
 
-void writeToAddress16(uint32_t address, uint16_t value)
+void writeToAddress16(const uint32_t address, const uint16_t value)
 {
     const MemoryAddress memDecoder{address};
 
@@ -269,7 +269,7 @@ void writeToAddress16(uint32_t address, uint16_t value)
     }
 }
 
-void writeToAddress32(uint32_t address, uint32_t value)
+void writeToAddress32(uint32_t address, const uint32_t value)
 {
     cycles += 1;
     const MemoryAddress memDecoder{address};
@@ -342,7 +342,7 @@ void writeToAddress32(uint32_t address, uint32_t value)
     *asU32 = value;
 }
 
-uint8_t loadFromAddress(uint32_t address, bool free)
+uint8_t loadFromAddress(uint32_t address, const bool free)
 {
     const MemoryAddress memDecoder{address};
     const uint32_t mask = memDecoder.mask;
@@ -391,7 +391,7 @@ uint8_t loadFromAddress(uint32_t address, bool free)
     return memoryLayout[mask][address];
 }
 
-uint32_t loadFromAddress16(uint32_t address, bool free)
+uint32_t loadFromAddress16(uint32_t address, const bool free)
 {
     const uint32_t misalignment = address & 1;
 
@@ -439,7 +439,7 @@ uint32_t loadFromAddress16(uint32_t address, bool free)
     return tmpResult;
 }
 
-uint32_t loadFromAddress32(uint32_t address, bool free)
+uint32_t loadFromAddress32(uint32_t address, const bool free)
 {
     if (!free) {
         cycles += 1;
