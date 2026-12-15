@@ -159,8 +159,6 @@ void DmaIncreasing(uint32_t dmaNumber,
 void writeToAddress(uint32_t address, uint8_t value)
 {
     MemoryAddress memDecoder{address};
-    // iwram.write8(memDecoder, value);
-    // return;
 
     if (memDecoder.mask == ESystemROM_L || memDecoder.mask == ESystemROM_H) {
         systemROM.write8(memDecoder, value);
@@ -175,6 +173,16 @@ void writeToAddress(uint32_t address, uint8_t value)
     if (memDecoder.mask == EInternalWorkRAM) {
         iwram.write8(memDecoder, value);
         return;
+    }
+
+    if (memDecoder.mask == EIoRAM) {
+        if (memDecoder.address > memsizes[memDecoder.mask]) {
+            return;
+        }
+        if (specialWrites(4, address, value)) {
+            return;
+        }
+        IoRAM[memDecoder.address] = value;
     }
 
     if (memDecoder.mask == EPaletteRAM) {
@@ -193,53 +201,14 @@ void writeToAddress(uint32_t address, uint8_t value)
         return;
     }
 
+    if (memDecoder.mask >= EGamePak1 && memDecoder.mask <= EGamePak6) {
+        return;
+    }
+
     if (memDecoder.mask == ESRAM_L || memDecoder.mask == ESRAM_H) {
         sram.write8(memDecoder, value);
         return;
     }
-
-    if (memDecoder.mask == EIoRAM &&
-        memDecoder.address > memsizes[memDecoder.mask]) {
-        return;
-    }
-
-    else if ((memDecoder.mask == EPaletteRAM || memDecoder.mask == EVRAM ||
-              memDecoder.mask == EOAM) &&
-             (displayCtrl->forceBlank || InterruptFlagRegister->vBlank ||
-              InterruptFlagRegister->hBlank)) {
-        return;
-    }
-
-    else if (memDecoder.mask == ESystemROM_L) {
-        return;
-    }
-
-    else if (memDecoder.mask >= EGamePak1 && memDecoder.mask <= EGamePak6) {
-        return;
-    }
-    address = clampAddress(memDecoder.mask, memDecoder.address);
-
-    if (memDecoder.mask == EOAM ||
-        (displayCtrl->bgMode == 7 && memDecoder.mask == EVRAM &&
-         address >= 0x10000) ||
-        (displayCtrl->bgMode == 4 && memDecoder.mask == EVRAM &&
-         address >= 0x10000)) {
-        return;
-    }
-
-    if ((displayCtrl->bgMode == 4 && memDecoder.mask == EVRAM &&
-         address < 0x10000) ||
-        memDecoder.mask == EPaletteRAM) {
-        memoryLayout[memDecoder.mask][address] = value;
-        memoryLayout[memDecoder.mask][address + 1] = value;
-        return;
-    }
-
-    if (specialWrites(memDecoder.mask, address, value)) {
-        return;
-    }
-
-    memoryLayout[memDecoder.mask][address] = value;
 }
 
 void writeToAddress16(uint32_t address, uint16_t value)
