@@ -30,17 +30,17 @@ public:
     static constexpr LoadStoreRegOpcode fromOpcode(const uint16_t opcode)
     {
         return {
-            .destSourceReg = static_cast<uint16_t>(opcode & 0x0007), // bits 0–2
+            .destSourceReg = static_cast<uint16_t>(opcode & 0x0007), // bits 0ï¿½2
             .baseReg =
-                static_cast<uint16_t>((opcode >> 3) & 0x0007), // bits 3–5
+                static_cast<uint16_t>((opcode >> 3) & 0x0007), // bits 3ï¿½5
             .offsetReg =
-                static_cast<uint16_t>((opcode >> 6) & 0x0007), // bits 6–8
+                static_cast<uint16_t>((opcode >> 6) & 0x0007), // bits 6ï¿½8
             .reserved1 = static_cast<uint16_t>((opcode >> 9) & 0x0001), // bit 9
             .byteSize =
                 static_cast<uint16_t>((opcode >> 10) & 0x0001),        // bit 10
             .loadBit = static_cast<uint16_t>((opcode >> 11) & 0x0001), // bit 11
             .reserved2 =
-                static_cast<uint16_t>((opcode >> 12) & 0x000F) // bits 12–15
+                static_cast<uint16_t>((opcode >> 12) & 0x000F) // bits 12ï¿½15
         };
     }
 
@@ -56,7 +56,7 @@ public:
     {
         constexpr auto c_op = fromOpcode(iterOpcode);
         const auto op = fromOpcode(opcode);
-        uint32_t totalAddress = regs[op.baseReg] + regs[op.offsetReg];
+        const uint32_t totalAddress = regs[op.baseReg] + regs[op.offsetReg];
 
         if constexpr (c_op.loadBit && c_op.byteSize) {
             regs[op.destSourceReg] = loadFromAddress(totalAddress);

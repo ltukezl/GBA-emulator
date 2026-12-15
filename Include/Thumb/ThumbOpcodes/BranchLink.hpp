@@ -26,10 +26,10 @@ public:
     static constexpr BranchLinkOpcode fromOpcode(const uint16_t opcode)
     {
         return {
-            .offset = static_cast<uint16_t>(opcode & 0x07FF),    // bits 0–10
+            .offset = static_cast<uint16_t>(opcode & 0x07FF),    // bits 0ï¿½10
             .h = static_cast<uint16_t>((opcode >> 11) & 0x0001), // bit 11
             .reserved =
-                static_cast<uint16_t>((opcode >> 12) & 0x000F) // bits 12–15
+                static_cast<uint16_t>((opcode >> 12) & 0x000F) // bits 12ï¿½15
         };
     }
 
@@ -64,7 +64,7 @@ public:
             val = static_cast<uint32_t>(static_cast<int32_t>(val) >> 9);
             regs[ELinkRegisterLR] = val + regs[EProgramCounter] + 2;
         } else {
-            uint32_t nextInstruction = regs[EProgramCounter] + 1;
+            const uint32_t nextInstruction = regs[EProgramCounter] + 1;
             regs[EProgramCounter] = regs[ELinkRegisterLR] + (op.offset << 1);
             regs[ELinkRegisterLR] = nextInstruction | 1;
         }

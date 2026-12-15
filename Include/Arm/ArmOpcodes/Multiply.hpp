@@ -88,7 +88,7 @@ public:
         }
 
         if constexpr (c_op.accumulate) {
-            uint64_t current = (operand3 << 32) | operand4;
+            const uint64_t current = (operand3 << 32) | operand4;
             result += current;
         }
 
@@ -148,7 +148,7 @@ public:
 
     static constexpr bool isThisOpcode(const uint32_t opcode)
     {
-        auto opcodeStruct = fromOpcode(opcode);
+        const auto opcodeStruct = fromOpcode(opcode);
         return (opcodeStruct.reserved1 == 9) && (opcodeStruct.reserved2 == 0);
     }
 

@@ -16,7 +16,7 @@ void TextMode::draw(finalImageColored& img,
         return;
     }
 
-    BgCnt* bgCnt = (BgCnt*)&IoRAM[8 + regOffset];
+    const BgCnt* bgCnt = (BgCnt*)&IoRAM[8 + regOffset];
     uint32_t startAddr = bgCnt->bgBaseblock * 0x800;
     const uint32_t tileStartRow =
         bgCnt->is8Bit ? bgCnt->tileBaseBlock * 256 : bgCnt->tileBaseBlock * 512;

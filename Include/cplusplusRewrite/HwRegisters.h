@@ -96,7 +96,7 @@ union CPSR_t
 
     void saveFlags(uint32_t& dest)
     {
-        uint32_t tmp = val & 0xF000'0000;
+        const uint32_t tmp = val & 0xF000'0000;
         dest = tmp;
     }
 };

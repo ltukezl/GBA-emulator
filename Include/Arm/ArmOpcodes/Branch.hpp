@@ -89,7 +89,7 @@ public:
 
     static constexpr bool isThisOpcode(const uint32_t opcode)
     {
-        auto op = fromOpcode(opcode);
+        const auto op = fromOpcode(opcode);
         return (op.unused == 0x12FFF1);
     }
 

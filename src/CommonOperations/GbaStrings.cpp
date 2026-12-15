@@ -22,7 +22,7 @@ std::string create_rlist(const uint32_t rlist, const uint32_t regs)
         }
 
         // Found the start of a run
-        size_t start = i;
+        const size_t start = i;
         while (i < regs && (rlist & (1 << i))) {
             ++i;
         }

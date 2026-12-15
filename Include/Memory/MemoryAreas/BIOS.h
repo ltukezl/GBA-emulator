@@ -6,7 +6,7 @@ class BIOS : public IMemoryArea<BIOS>
 public:
     uint32_t read8_impl(const Registers& registers, const MemoryAddress address)
     {
-        auto newAddress = address % m_memorySize;
+        const auto newAddress = address % m_memorySize;
         if (registers[TRegisters::EProgramCounter] < 0x4000) {
             return m_memoryArea[newAddress.address];
         } else if (registers.getMode() != CpuModes_t::EUSR) {
@@ -22,7 +22,7 @@ public:
     uint32_t read16_impl(const Registers& registers,
                          const MemoryAddress address)
     {
-        auto newAddress = address % m_memorySize;
+        const auto newAddress = address % m_memorySize;
         auto tmpResult = as<uint16_t>(newAddress.aligned16b());
         if (registers[TRegisters::EProgramCounter] < 0x4000) {
             tmpResult = as<uint16_t>(newAddress.aligned16b());
@@ -43,7 +43,7 @@ public:
     uint32_t read32_impl(const Registers& registers,
                          const MemoryAddress address)
     {
-        auto newAddress = address % m_memorySize;
+        const auto newAddress = address % m_memorySize;
         auto tmpResult = 0;
         if (registers[TRegisters::EProgramCounter] < 0x4000) {
             tmpResult = as<uint32_t>(newAddress.aligned32b());

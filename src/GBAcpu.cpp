@@ -74,7 +74,7 @@ extern RgbaPalette PaletteColours;
 static void readFile(const std::string& fileName,
                      std::vector<unsigned char>& input)
 {
-    size_t size = std::filesystem::file_size(fileName);
+    const size_t size = std::filesystem::file_size(fileName);
 
     // Open and read file
     std::ifstream file(fileName, std::ios::binary);
@@ -87,7 +87,7 @@ static void readFile(const std::string& fileName,
 static void readFile(const std::string& fileName,
                      std::array<uint8_t, 0x4000>& input)
 {
-    size_t size = std::filesystem::file_size(fileName);
+    const size_t size = std::filesystem::file_size(fileName);
 
     // Open and read file
     std::ifstream file(fileName, std::ios::binary);
@@ -198,7 +198,7 @@ int main(int argc, char* args[])
         disassembler.display_disassembly(r);
 #endif
 
-        uint32_t opCode = r.m_cpsr.thumb
+        const uint32_t opCode = r.m_cpsr.thumb
             ? loadFromAddress16(ProgramCounter, true)
             : loadFromAddress32(ProgramCounter, true);
 

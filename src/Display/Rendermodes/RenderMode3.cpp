@@ -10,10 +10,11 @@ void RenderMode3::draw(finalImageColored& img, const uint32_t line)
     uint32_t startAddr = line * 240 * 2;
 
     for (size_t i = 0; i < 240; i++) {
-        ColorPaletteRam* colorPaletteRam = (ColorPaletteRam*)&vram[startAddr];
-        uint32_t redScaled = colorPaletteRam->red * _scalar;
-        uint32_t greenScaled = colorPaletteRam->green * _scalar;
-        uint32_t blueScaled = colorPaletteRam->blue * _scalar;
+        const ColorPaletteRam* colorPaletteRam =
+            (ColorPaletteRam*)&vram[startAddr];
+        const uint32_t redScaled = colorPaletteRam->red * _scalar;
+        const uint32_t greenScaled = colorPaletteRam->green * _scalar;
+        const uint32_t blueScaled = colorPaletteRam->blue * _scalar;
         img[line][i].r = redScaled;
         img[line][i].b = blueScaled;
         img[line][i].g = greenScaled;
@@ -28,10 +29,10 @@ void RenderMode3::draw(finalImageColored& img,
 {
     uint32_t startAddr = y * 240 * 2 + x;
 
-    ColorPaletteRam* colorPaletteRam = (ColorPaletteRam*)&vram[startAddr];
-    uint32_t redScaled = colorPaletteRam->red * _scalar;
-    uint32_t greenScaled = colorPaletteRam->green * _scalar;
-    uint32_t blueScaled = colorPaletteRam->blue * _scalar;
+    const ColorPaletteRam* colorPaletteRam = (ColorPaletteRam*)&vram[startAddr];
+    const uint32_t redScaled = colorPaletteRam->red * _scalar;
+    const uint32_t greenScaled = colorPaletteRam->green * _scalar;
+    const uint32_t blueScaled = colorPaletteRam->blue * _scalar;
     img[y][x].r = redScaled;
     img[y][x].b = blueScaled;
     img[y][x].g = greenScaled;

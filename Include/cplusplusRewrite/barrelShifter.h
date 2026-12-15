@@ -51,7 +51,7 @@ public:
     };
 
     static uint32_t
-    calculate(Registers& regs, const uint32_t opcode, bool setStatus);
+    calculate(Registers& regs, const uint32_t opcode, const bool setStatus);
     static std::string disassemble(const uint32_t opcode);
 };
 

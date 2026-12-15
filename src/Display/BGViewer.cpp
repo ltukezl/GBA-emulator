@@ -18,7 +18,7 @@ void BGViewer::updateBG(const BgCnt* bgCnt, sf::Texture& res)
 
     for (size_t i = 0; i < 32; i++) {
         for (size_t k = 0; k < 32; k++) {
-            BgTile* tileCtrl = (BgTile*)&vram[startAddr];
+            const BgTile* tileCtrl = (BgTile*)&vram[startAddr];
             const auto& t =
                 m_tileset.tileset.linear[tileStartRow + tileCtrl->tileNumber]
                     .create(tileCtrl->paletteNum, tileCtrl->VerticalFlip,
@@ -36,7 +36,7 @@ void BGViewer::updateBG(const BgCnt* bgCnt, sf::Texture& res)
     if (sizeX) {
         for (size_t i = 0; i < 32; i++) {
             for (size_t k = 0; k < 32; k++) {
-                BgTile* tileCtrl = (BgTile*)&vram[startAddr];
+                const BgTile* tileCtrl = (BgTile*)&vram[startAddr];
                 const auto& t =
                     m_tileset.tileset
                         .linear[tileStartRow + tileCtrl->tileNumber]
@@ -69,10 +69,10 @@ BGViewer::BGViewer(Tileset& tileset) : m_tileset{tileset}
 
 void BGViewer::draw()
 {
-    BgCnt* bgCnt = (BgCnt*)&IoRAM[8 + 0];
-    BgCnt* bgCnt1 = (BgCnt*)&IoRAM[8 + 2];
-    BgCnt* bgCnt2 = (BgCnt*)&IoRAM[8 + 4];
-    BgCnt* bgCnt3 = (BgCnt*)&IoRAM[8 + 6];
+    const BgCnt* bgCnt = (BgCnt*)&IoRAM[8 + 0];
+    const BgCnt* bgCnt1 = (BgCnt*)&IoRAM[8 + 2];
+    const BgCnt* bgCnt2 = (BgCnt*)&IoRAM[8 + 4];
+    const BgCnt* bgCnt3 = (BgCnt*)&IoRAM[8 + 6];
 
     updateBG(bgCnt, m_bg0);
     updateBG(bgCnt1, m_bg1);

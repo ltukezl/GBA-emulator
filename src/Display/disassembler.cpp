@@ -242,7 +242,7 @@ void Disassembler::handleEvents()
         };
 
     const auto onMouseRelease = [this](const sf::Event::MouseButtonReleased) {
-        uint32_t My = sf::Mouse::getPosition(*m_display).y;
+        const uint32_t My = sf::Mouse::getPosition(*m_display).y;
         if (My < 63) {
             m_input = "";
         }

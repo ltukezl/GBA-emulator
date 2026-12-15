@@ -30,7 +30,8 @@ public:
     constexpr Sprite(const uint32_t idx) : m_index{idx} {}
     auto operator<=>(const Sprite& other) const
     {
-        if (auto cmp = get_priority() <=> other.get_priority(); cmp != 0) {
+        if (const auto cmp = get_priority() <=> other.get_priority();
+            cmp != 0) {
             return cmp;
         }
         return m_index <=> other.m_index;

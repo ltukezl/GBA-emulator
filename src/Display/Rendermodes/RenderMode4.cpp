@@ -13,8 +13,8 @@ void RenderMode4::draw(finalImageColored& img, const uint32_t line)
     startAddr += 240 * line;
 
     for (size_t i = 0; i < 240; i++) {
-        uint8_t colorIdx = vram.getMemoryPtr()[startAddr++];
-        auto paletteColor = PaletteColours.colorFromIndex(colorIdx);
+        const uint8_t colorIdx = vram.getMemoryPtr()[startAddr++];
+        const auto paletteColor = PaletteColours.colorFromIndex(colorIdx);
         img[line][i] = paletteColor;
     }
 }

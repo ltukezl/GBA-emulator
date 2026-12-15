@@ -17,7 +17,8 @@ public:
 
     auto operator<=>(const BGLayer& other) const
     {
-        if (auto cmp = m_reg->priority <=> other.m_reg->priority; cmp != 0) {
+        if (const auto cmp = m_reg->priority <=> other.m_reg->priority;
+            cmp != 0) {
             return cmp;
         }
         return m_bg <=> other.m_bg;
@@ -25,7 +26,8 @@ public:
 
     auto operator<=>(const Sprite& other) const
     {
-        if (auto cmp = m_reg->priority <=> other.get_priority(); cmp != 0) {
+        if (const auto cmp = m_reg->priority <=> other.get_priority();
+            cmp != 0) {
             return cmp;
         }
         return std::strong_ordering::greater;

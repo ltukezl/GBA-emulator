@@ -66,14 +66,14 @@ std::array<unsigned char*, 16> memoryLayout = {[]() constexpr {
 void rawWrite16(uint8_t* arr, uint32_t addr, uint16_t val)
 {
     uint8_t* place = &arr[addr];
-    auto asU16 = reinterpret_cast<uint16_t*>(place);
+    const auto asU16 = reinterpret_cast<uint16_t*>(place);
     *asU16 = val;
 }
 
 void rawWrite32(uint8_t* arr, uint32_t addr, uint32_t val)
 {
     uint8_t* place = &arr[addr];
-    auto asU32 = reinterpret_cast<uint32_t*>(place);
+    const auto asU32 = reinterpret_cast<uint32_t*>(place);
     *asU32 = val;
 }
 
@@ -83,14 +83,14 @@ uint8_t rawLoad8(uint8_t* arr, uint32_t addr)
 uint16_t rawLoad16(uint8_t* arr, uint32_t addr)
 {
     uint8_t* place = &arr[addr];
-    auto asU16 = reinterpret_cast<uint16_t*>(place);
+    const auto asU16 = reinterpret_cast<uint16_t*>(place);
     return *asU16;
 }
 
 uint32_t rawLoad32(uint8_t* arr, uint32_t addr)
 {
     uint8_t* place = &arr[addr];
-    auto asU32 = reinterpret_cast<uint32_t*>(place);
+    const auto asU32 = reinterpret_cast<uint32_t*>(place);
     return *asU32;
 }
 
@@ -138,9 +138,9 @@ void DmaIncreasing(uint32_t dmaNumber,
         vram.m_observer.setAll();
     }
 
-    uint32_t destination_clamped =
+    const uint32_t destination_clamped =
         clampAddress(destination.mask, destination.alignedMasked32b());
-    uint32_t source_clamped =
+    const uint32_t source_clamped =
         clampAddress(source.mask, source.alignedMasked32b());
 
     if (source.mask > EGamePak6 && dmaNumber != 0) {
@@ -239,7 +239,7 @@ void writeToAddress16(uint32_t address, uint16_t value)
         }
 
         uint8_t* place = &IoRAM[memDecoder.address];
-        auto asU16 = reinterpret_cast<uint16_t*>(place);
+        const auto asU16 = reinterpret_cast<uint16_t*>(place);
         *asU16 = value;
     }
 
@@ -272,10 +272,10 @@ void writeToAddress16(uint32_t address, uint16_t value)
 void writeToAddress32(uint32_t address, uint32_t value)
 {
     cycles += 1;
-    MemoryAddress memDecoder{address};
-    uint32_t mask = memDecoder.mask;
+    const MemoryAddress memDecoder{address};
+    const uint32_t mask = memDecoder.mask;
     address &= ~0xFF000000;
-    uint32_t misalignment = address & 3;
+    const uint32_t misalignment = address & 3;
     // iwram.write32(memDecoder, value);
     // return;
 
@@ -338,14 +338,14 @@ void writeToAddress32(uint32_t address, uint32_t value)
     }
 
     uint8_t* place = &(memoryLayout[mask][address - misalignment]);
-    auto asU32 = reinterpret_cast<uint32_t*>(place);
+    const auto asU32 = reinterpret_cast<uint32_t*>(place);
     *asU32 = value;
 }
 
 uint8_t loadFromAddress(uint32_t address, bool free)
 {
-    MemoryAddress memDecoder{address};
-    uint32_t mask = memDecoder.mask;
+    const MemoryAddress memDecoder{address};
+    const uint32_t mask = memDecoder.mask;
     // return iwram.read8(memDecoder);
 
     if (memDecoder.mask == ESystemROM_L || memDecoder.mask == ESystemROM_H) {
@@ -393,10 +393,10 @@ uint8_t loadFromAddress(uint32_t address, bool free)
 
 uint32_t loadFromAddress16(uint32_t address, bool free)
 {
-    uint32_t misalignment = address & 1;
+    const uint32_t misalignment = address & 1;
 
-    MemoryAddress memDecoder{address};
-    uint32_t mask = memDecoder.mask;
+    const MemoryAddress memDecoder{address};
+    const uint32_t mask = memDecoder.mask;
     address &= ~0xFF000000;
     // return iwram.read16(memDecoder);
 
@@ -434,7 +434,7 @@ uint32_t loadFromAddress16(uint32_t address, bool free)
     }
 
     address = clampAddress(mask, address);
-    uint16_t tmpResult = rawLoad16(memoryLayout[mask], address - misalignment);
+    const uint16_t tmpResult = rawLoad16(memoryLayout[mask], address - misalignment);
 
     return tmpResult;
 }
@@ -445,10 +445,10 @@ uint32_t loadFromAddress32(uint32_t address, bool free)
         cycles += 1;
     }
 
-    uint32_t misalignment = address & 3;
+    const uint32_t misalignment = address & 3;
 
-    MemoryAddress memDecoder{address};
-    uint32_t mask = memDecoder.mask;
+    const MemoryAddress memDecoder{address};
+    const uint32_t mask = memDecoder.mask;
     // return iwram.read32(r, memDecoder);
 
     if (memDecoder.mask == ESystemROM_L || memDecoder.mask == ESystemROM_H) {

@@ -33,26 +33,26 @@ public:
     static constexpr HighRegOpsOpcode fromOpcode(const uint16_t opcode)
     {
         return {
-            .destination = static_cast<uint16_t>(opcode & 0x0007),   // bits 0–2
-            .source = static_cast<uint16_t>((opcode >> 3) & 0x000F), // bits 3–6
+            .destination = static_cast<uint16_t>(opcode & 0x0007),   // bits 0ï¿½2
+            .source = static_cast<uint16_t>((opcode >> 3) & 0x000F), // bits 3ï¿½6
             .destHiBit = static_cast<uint16_t>((opcode >> 7) & 0x0001), // bit 7
             .instruction =
-                static_cast<uint16_t>((opcode >> 8) & 0x0003), // bits 8–9
+                static_cast<uint16_t>((opcode >> 8) & 0x0003), // bits 8ï¿½9
             .reserved =
-                static_cast<uint16_t>((opcode >> 10) & 0x003F) // bits 10–15
+                static_cast<uint16_t>((opcode >> 10) & 0x003F) // bits 10ï¿½15
         };
     }
 
     static consteval HighRegOpsOpcode fromOpcode_eval(const uint16_t opcode)
     {
         return {
-            .destination = static_cast<uint16_t>(opcode & 0x0007),   // bits 0–2
-            .source = static_cast<uint16_t>((opcode >> 3) & 0x000F), // bits 3–6
+            .destination = static_cast<uint16_t>(opcode & 0x0007),   // bits 0ï¿½2
+            .source = static_cast<uint16_t>((opcode >> 3) & 0x000F), // bits 3ï¿½6
             .destHiBit = static_cast<uint16_t>((opcode >> 7) & 0x0001), // bit 7
             .instruction =
-                static_cast<uint16_t>((opcode >> 8) & 0x0003), // bits 8–9
+                static_cast<uint16_t>((opcode >> 8) & 0x0003), // bits 8ï¿½9
             .reserved =
-                static_cast<uint16_t>((opcode >> 10) & 0x003F) // bits 10–15
+                static_cast<uint16_t>((opcode >> 10) & 0x003F) // bits 10ï¿½15
         };
     }
 
@@ -130,7 +130,7 @@ public:
         if (op.instruction == 3) {
             return std::format("BX {}", reg2);
         }
-        auto reg1 = decodeRegisterName(newDestinationReg);
+        const auto reg1 = decodeRegisterName(newDestinationReg);
 
         return std::format("{} {}, {}", mathOps_arr_s[op.instruction], reg1,
                            reg2);

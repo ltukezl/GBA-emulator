@@ -11,7 +11,7 @@ bool IRQMode = false;
 
 void interruptController()
 {
-    uint32_t prev = r.m_cpsr.val;
+    const uint32_t prev = r.m_cpsr.val;
     r.updateMode(CpuModes_t::ESUPER);
     r[LR] = r[TRegisters::EProgramCounter];
     r[16] = prev;
@@ -54,7 +54,7 @@ void HWInterrupts(uint64_t cycles)
     }
 
     if (InterruptFlagRegister->addr != 0) {
-        uint32_t prev = r.m_cpsr.val;
+        const uint32_t prev = r.m_cpsr.val;
         r.updateMode(CpuModes_t::EIRQ);
         r[16] = prev;
 

@@ -94,12 +94,12 @@ void ARMExecute(int opCode)
     // runSingleStepTests_a();
     // return;
 
-    int condition = (opCode >> 28) & 0xF;
+    const int condition = (opCode >> 28) & 0xF;
     cycles += 1;
 
     if (conditions[condition](r)) // condition true
     {
-        int opCodeType = (opCode >> 24) & 0xF;
+        const int opCodeType = (opCode >> 24) & 0xF;
         switch (opCodeType) {
             case 15: interruptController(); break;
             default: m_dispatch_table[reduce_opcode(opCode)](r, opCode); break;

@@ -29,8 +29,8 @@ extern uint8_t WS2Second[2];
 template<int start>
 int signExtend(int value)
 {
-    int m = 1U << (start - 1); // bitextend hack
-    int r = (value ^ m) - m;
+    const int m = 1U << (start - 1); // bitextend hack
+    const int r = (value ^ m) - m;
     return r;
 }
 

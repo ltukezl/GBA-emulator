@@ -70,7 +70,7 @@ public:
             }
 
             // Found the start of a run
-            size_t start = i;
+            const size_t start = i;
             while (i < 8 && (op.regList & (1 << i))) {
                 ++i;
             }

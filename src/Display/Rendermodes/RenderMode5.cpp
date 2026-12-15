@@ -19,7 +19,8 @@ void RenderMode5::draw(finalImageColored& img, const uint32_t line)
     startAddr += 160 * line * 2;
 
     for (size_t i = 0; i < 160; i++) {
-        ColorPaletteRam* colorPaletteRam = (ColorPaletteRam*)&vram[startAddr];
+        const ColorPaletteRam* colorPaletteRam =
+            (ColorPaletteRam*)&vram[startAddr];
         RgbaPalette::GBAColor color;
         color.r = colorPaletteRam->red * _scalar;
         color.g = colorPaletteRam->green * _scalar;

@@ -36,7 +36,7 @@ void Lsr::calcConditions(CPSR_t& cpsr,
                          const uint32_t sourceValue,
                          const uint32_t shiftAmount)
 {
-    uint64_t tmp = sourceValue;
+    const uint64_t tmp = sourceValue;
     uint8_t maskedShift = static_cast<uint8_t>(shiftAmount);
     if (maskedShift > 33) {
         maskedShift = 33;
@@ -62,7 +62,7 @@ void Asr::calcConditions(CPSR_t& cpsr,
                          const uint32_t sourceValue,
                          const uint32_t shiftAmount)
 {
-    int64_t tmp = static_cast<int64_t>(static_cast<int32_t>(sourceValue));
+    const int64_t tmp = static_cast<int64_t>(static_cast<int32_t>(sourceValue));
     uint8_t maskedShift = static_cast<uint8_t>(shiftAmount);
     if (maskedShift > 33) {
         maskedShift = 33;

@@ -14,9 +14,9 @@ void zero(int result)
 
 void addCarry(int operand1, int operand2, int result)
 {
-    auto a = static_cast<uint64_t>(static_cast<uint32_t>(operand1));
-    auto b = static_cast<uint64_t>(static_cast<uint32_t>(operand2));
-    auto c = a + b + result;
+    const auto a = static_cast<uint64_t>(static_cast<uint32_t>(operand1));
+    const auto b = static_cast<uint64_t>(static_cast<uint32_t>(operand2));
+    const auto c = a + b + result;
 
     r.m_cpsr.carry = (c >> 32) & 1;
 }

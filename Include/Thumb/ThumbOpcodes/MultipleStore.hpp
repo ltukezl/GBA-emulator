@@ -24,11 +24,11 @@ public:
     static constexpr MultipleStoreOpcode fromOpcode(const uint16_t opcode)
     {
         return {
-            .rlist = static_cast<uint16_t>(opcode & 0x00FF), // bits 0–7
+            .rlist = static_cast<uint16_t>(opcode & 0x00FF), // bits 0ï¿½7
             .baseReg =
-                static_cast<uint16_t>((opcode >> 8) & 0x0007), // bits 8–11
+                static_cast<uint16_t>((opcode >> 8) & 0x0007), // bits 8ï¿½11
             .reserved =
-                static_cast<uint16_t>((opcode >> 11) & 0x001F) // bits 12–15
+                static_cast<uint16_t>((opcode >> 11) & 0x001F) // bits 12ï¿½15
         };
     }
 
@@ -85,7 +85,7 @@ public:
             }
 
             // Found the start of a run
-            size_t start = i;
+            const size_t start = i;
             while (i < 8 && (op.rlist & (1 << i))) {
                 ++i;
             }

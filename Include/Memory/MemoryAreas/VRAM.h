@@ -10,15 +10,15 @@ public:
     uint32_t read8_impl(const MemoryAddress address)
     {
         const uint32_t memoryRegion = (address.address >> 15) & 0x3;
-        auto newAddress = address % m_regionSize;
+        const auto newAddress = address % m_regionSize;
         return m_fullRegion[memoryRegion][newAddress.address];
     }
 
     uint32_t read16_impl(const MemoryAddress address)
     {
         const uint32_t memoryRegion = (address.address >> 15) & 0x3;
-        auto newAddress = address % m_regionSize;
-        auto tmpResult = as<uint16_t>(newAddress.aligned16b(), memoryRegion);
+        const auto newAddress = address % m_regionSize;
+        const auto tmpResult = as<uint16_t>(newAddress.aligned16b(), memoryRegion);
         return tmpResult;
     }
 
@@ -26,8 +26,8 @@ public:
                          const MemoryAddress address)
     {
         const uint32_t memoryRegion = (address.address >> 15) & 0x3;
-        auto newAddress = address % m_regionSize;
-        auto tmpResult = as<uint32_t>(newAddress.aligned32b(), memoryRegion);
+        const auto newAddress = address % m_regionSize;
+        const auto tmpResult = as<uint32_t>(newAddress.aligned32b(), memoryRegion);
         if (registers[15] < 0x4000) {
             return tmpResult;
         }
@@ -40,7 +40,7 @@ public:
         if (memoryRegion == 2 || memoryRegion == 3) {
             return;
         }
-        auto newAddress = address % m_regionSize;
+        const auto newAddress = address % m_regionSize;
         m_fullRegion[memoryRegion][newAddress.address] = value;
         m_fullRegion[memoryRegion][newAddress.address + 1] = value;
         if (address.address < 0x8000 * 2) {
@@ -52,7 +52,7 @@ public:
     void write16_impl(const MemoryAddress address, const uint16_t value)
     {
         const uint32_t memoryRegion = (address.address >> 15) & 0x3;
-        auto newAddress = address % m_regionSize;
+        const auto newAddress = address % m_regionSize;
         auto& memAddr = as<uint16_t>(newAddress.aligned16b(), memoryRegion);
         memAddr = value;
         if (address.address < 0x8000 * 2) {
@@ -64,7 +64,7 @@ public:
     void write32_impl(const MemoryAddress address, const uint32_t value)
     {
         const uint32_t memoryRegion = (address.address >> 15) & 0x3;
-        auto newAddress = address % m_regionSize;
+        const auto newAddress = address % m_regionSize;
         auto& memAddr = as<uint32_t>(newAddress.aligned32b(), memoryRegion);
         memAddr = value;
         if (address.address < 0x8000 * 2) {
