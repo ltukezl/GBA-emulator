@@ -14,7 +14,7 @@ public:
     {
         auto newAddress = address % m_memorySize;
         auto tmpResult = as<uint16_t>(newAddress.aligned16b());
-        return RORnoCond(tmpResult, 8 * address.alignment16b());
+        return tmpResult;
     }
 
     uint32_t read32_impl(const Registers& registers,
@@ -25,7 +25,7 @@ public:
         if (registers[15] < 0x4000) {
             return tmpResult;
         }
-        return RORnoCond(tmpResult, 8 * address.alignment32b());
+        return tmpResult;
     }
 
     void write8_impl(const MemoryAddress address, const uint8_t value)

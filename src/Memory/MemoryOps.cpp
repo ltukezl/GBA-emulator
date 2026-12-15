@@ -125,16 +125,16 @@ uint32_t rawLoad32(uint8_t* arr, uint32_t addr)
 
 bool specialWrites(uint32_t mask, uint32_t addr, uint32_t val)
 {
-    if (mask == 4 && addr == 0x202) { // interrupt flag clear
+    if (mask == EIoRAM && addr == 0x202) { // interrupt flag clear
         uint16_t tmp = rawLoad16(IoRAM, 0x202);
         tmp &= ~val;
         rawWrite16(IoRAM, 0x202, tmp);
         return true;
-    } else if (mask == 4 &&
+    } else if (mask == EIoRAM &&
                (addr == 0x100 || addr == 0x104 || addr == 0x108 ||
                 addr == 0x10B)) {
         return timerReloadWrite(addr, val);
-    } else if (mask == 4 &&
+    } else if (mask == EIoRAM &&
                (addr == 0x102 || addr == 0x106 || addr == 0x10A ||
                 addr == 0x10D)) {
         return reloadCounter(addr, val);
@@ -155,7 +155,7 @@ bool specialReads(uint32_t addr, res& result, T func)
 uint32_t clampAddress(uint32_t mask, uint32_t address)
 {
     address %= memsizes[mask];
-    if (mask == 6 && address >= 0x18000) {
+    if (mask == EVRAM && address >= 0x18000) {
         address -= 0x8000;
     }
 
@@ -208,23 +208,23 @@ void writeToAddress(uint32_t address, uint8_t value)
         return;
     }
 
-    if (memDecoder.mask == 0x2) {
+    if (memDecoder.mask == EExternalWorkRAM) {
         ewram.write8(memDecoder, value);
         return;
     }
 
-    if (memDecoder.mask == 0x3) {
+    if (memDecoder.mask == EInternalWorkRAM) {
         iwram.write8(memDecoder, value);
         return;
     }
 
-    if (memDecoder.mask == 0x5) {
+    if (memDecoder.mask == EPaletteRAM) {
         vram.m_observer.setAll();
         paletteram.write8(memDecoder, value);
         return;
     }
 
-    if (memDecoder.mask == 0x6) {
+    if (memDecoder.mask == EVRAM) {
         vram.write8(memDecoder, value);
         return;
     }
@@ -234,43 +234,43 @@ void writeToAddress(uint32_t address, uint8_t value)
         return;
     }
 
-    if (memDecoder.mask == 0xe || memDecoder.mask == 0xf) {
+    if (memDecoder.mask == ESRAM_L || memDecoder.mask == ESRAM_H) {
         sram.write8(memDecoder, value);
         return;
     }
 
-    if (memDecoder.mask == 4 &&
+    if (memDecoder.mask == EIoRAM &&
         memDecoder.address > memsizes[memDecoder.mask]) {
         return;
     }
 
-    else if ((memDecoder.mask == 5 || memDecoder.mask == 6 ||
-              memDecoder.mask == 7) &&
+    else if ((memDecoder.mask == EPaletteRAM || memDecoder.mask == EVRAM ||
+              memDecoder.mask == EOAM) &&
              (displayCtrl->forceBlank || InterruptFlagRegister->vBlank ||
               InterruptFlagRegister->hBlank)) {
         return;
     }
 
-    else if (memDecoder.mask == 0) {
+    else if (memDecoder.mask == ESystemROM_L) {
         return;
     }
 
-    else if (memDecoder.mask >= 8 && memDecoder.mask <= 0xd) {
+    else if (memDecoder.mask >= EGamePak1 && memDecoder.mask <= EGamePak6) {
         return;
     }
     address = clampAddress(memDecoder.mask, memDecoder.address);
 
-    if (memDecoder.mask == 7 ||
-        (displayCtrl->bgMode == 7 && memDecoder.mask == 6 &&
+    if (memDecoder.mask == EOAM ||
+        (displayCtrl->bgMode == 7 && memDecoder.mask == EVRAM &&
          address >= 0x10000) ||
-        (displayCtrl->bgMode == 4 && memDecoder.mask == 6 &&
+        (displayCtrl->bgMode == 4 && memDecoder.mask == EVRAM &&
          address >= 0x10000)) {
         return;
     }
 
-    if ((displayCtrl->bgMode == 4 && memDecoder.mask == 6 &&
+    if ((displayCtrl->bgMode == 4 && memDecoder.mask == EVRAM &&
          address < 0x10000) ||
-        memDecoder.mask == 5) {
+        memDecoder.mask == EPaletteRAM) {
         memoryLayout[memDecoder.mask][address] = value;
         memoryLayout[memDecoder.mask][address + 1] = value;
         return;
@@ -297,23 +297,23 @@ void writeToAddress16(uint32_t address, uint16_t value)
         return;
     }
 
-    if (memDecoder.mask == 0x2) {
+    if (memDecoder.mask == EExternalWorkRAM) {
         ewram.write16(memDecoder, value);
         return;
     }
 
-    if (memDecoder.mask == 0x3) {
+    if (memDecoder.mask == EInternalWorkRAM) {
         iwram.write16(memDecoder, value);
         return;
     }
 
-    if (memDecoder.mask == 0x5) {
+    if (memDecoder.mask == EPaletteRAM) {
         vram.m_observer.setAll();
         paletteram.write16(memDecoder, value);
         return;
     }
 
-    if (memDecoder.mask == 0x6) {
+    if (memDecoder.mask == EVRAM) {
         vram.write16(memDecoder, value);
         return;
     }
@@ -323,20 +323,20 @@ void writeToAddress16(uint32_t address, uint16_t value)
         return;
     }
 
-    else if (memDecoder.mask >= 8 && memDecoder.mask <= 0xd) {
+    else if (memDecoder.mask >= EGamePak1 && memDecoder.mask <= EGamePak6) {
         return;
     }
 
-    if (mask == 0xe || mask == 0xf) {
+    if (mask == ESRAM_L || mask == ESRAM_H) {
         sram.write16(memDecoder, value);
         return;
     }
 
-    if (mask == 4 && address > memsizes[mask]) {
+    if (mask == EIoRAM && address > memsizes[mask]) {
         return;
-    } else if (mask == 0) {
+    } else if (mask == ESystemROM_L) {
         return;
-    } else if (mask >= 8 && mask <= 0xd) {
+    } else if (mask >= EGamePak1 && mask <= EGamePak6) {
         return;
     }
 
@@ -368,23 +368,23 @@ void writeToAddress32(uint32_t address, uint32_t value)
         return;
     }
 
-    if (memDecoder.mask == 0x2) {
+    if (memDecoder.mask == EExternalWorkRAM) {
         ewram.write32(memDecoder, value);
         return;
     }
 
-    if (memDecoder.mask == 0x3) {
+    if (memDecoder.mask == EInternalWorkRAM) {
         iwram.write32(memDecoder, value);
         return;
     }
 
-    if (memDecoder.mask == 0x5) {
+    if (memDecoder.mask == EPaletteRAM) {
         vram.m_observer.setAll();
         paletteram.write32(memDecoder, value);
         return;
     }
 
-    if (memDecoder.mask == 0x6) {
+    if (memDecoder.mask == EVRAM) {
         vram.write32(memDecoder, value);
         return;
     }
@@ -394,24 +394,24 @@ void writeToAddress32(uint32_t address, uint32_t value)
         return;
     }
 
-    else if (memDecoder.mask >= 8 && memDecoder.mask <= 0xd) {
+    else if (memDecoder.mask >= EGamePak1 && memDecoder.mask <= EGamePak6) {
         return;
     }
 
-    if (mask == 0xe || mask == 0xf) {
+    if (mask == ESRAM_L || mask == ESRAM_H) {
         sram.write32(memDecoder, value);
         return;
     }
 
-    if (mask == 4 && address > memsizes[mask]) {
+    if (mask == EIoRAM && address > memsizes[mask]) {
         return;
     }
 
-    else if (mask == 0) {
+    else if (mask == ESystemROM_L) {
         return;
     }
 
-    else if (mask >= 8 && mask <= 0xd) {
+    else if (mask >= EGamePak1 && mask <= EGamePak6) {
         return;
     }
 
@@ -440,19 +440,19 @@ uint8_t loadFromAddress(uint32_t address, bool free)
         return systemROM.read8(r, memDecoder);
     }
 
-    if (memDecoder.mask == 0x2) {
+    if (memDecoder.mask == EExternalWorkRAM) {
         return ewram.read8(memDecoder);
     }
 
-    if (memDecoder.mask == 0x3) {
+    if (memDecoder.mask == EInternalWorkRAM) {
         return iwram.read8(memDecoder);
     }
 
-    if (memDecoder.mask == 0x5) {
+    if (memDecoder.mask == EPaletteRAM) {
         return paletteram.read8(memDecoder);
     }
 
-    if (memDecoder.mask == 0x6) {
+    if (memDecoder.mask == EVRAM) {
         return vram.read8(memDecoder);
     }
 
@@ -460,17 +460,17 @@ uint8_t loadFromAddress(uint32_t address, bool free)
         return oamRam.read8(memDecoder);
     }
 
-    if (mask == 0xe || mask == 0xf) {
+    if (mask == ESRAM_L || mask == ESRAM_H) {
         return sram.read8(memDecoder);
     }
 
     address &= ~0xFF000000;
 
-    if (mask >= 16) {
+    if (mask > ESRAM_H) {
         return 0;
     }
 
-    if (mask == 4 && address > memsizes[mask]) {
+    if (mask == EIoRAM && address > memsizes[mask]) {
         return 0;
     }
 
@@ -496,16 +496,16 @@ uint32_t loadFromAddress16(uint32_t address, bool free)
         return systemROM.read16(r, memDecoder);
     }
 
-    if (memDecoder.mask == 0x2) {
+    if (memDecoder.mask == EExternalWorkRAM) {
         return ewram.read16(memDecoder);
     }
-    if (memDecoder.mask == 0x3) {
+    if (memDecoder.mask == EInternalWorkRAM) {
         return iwram.read16(memDecoder);
     }
-    if (memDecoder.mask == 0x5) {
+    if (memDecoder.mask == EPaletteRAM) {
         return paletteram.read16(memDecoder);
     }
-    if (memDecoder.mask == 0x6) {
+    if (memDecoder.mask == EVRAM) {
         return vram.read16(memDecoder);
     }
 
@@ -513,23 +513,22 @@ uint32_t loadFromAddress16(uint32_t address, bool free)
         return oamRam.read16(memDecoder);
     }
 
-    if (mask == 0xe || mask == 0xf) {
+    if (mask == ESRAM_L || mask == ESRAM_H) {
         return sram.read16(memDecoder);
     }
 
-    if (mask == 4 && address > memsizes[mask]) {
+    if (mask == EIoRAM && address > memsizes[mask]) {
         return 0;
     }
 
-    if (mask >= 16) {
+    if (mask > ESRAM_H) {
         return 0;
     }
 
     address = clampAddress(mask, address);
     uint16_t tmpResult = rawLoad16(memoryLayout[mask], address - misalignment);
 
-    auto tmp = RORnoCond(tmpResult, 8 * misalignment);
-    return tmp;
+    return tmpResult;
 }
 
 uint32_t loadFromAddress32(uint32_t address, bool free)
@@ -550,18 +549,18 @@ uint32_t loadFromAddress32(uint32_t address, bool free)
         return systemROM.read32(r, memDecoder);
     }
 
-    if (memDecoder.mask == 0x2) {
+    if (memDecoder.mask == EExternalWorkRAM) {
         return ewram.read32(r, memDecoder);
     }
 
-    if (memDecoder.mask == 0x3) {
+    if (memDecoder.mask == EInternalWorkRAM) {
         return iwram.read32(r, memDecoder);
     }
 
-    if (memDecoder.mask == 0x5) {
+    if (memDecoder.mask == EPaletteRAM) {
         return paletteram.read32(r, memDecoder);
     }
-    if (memDecoder.mask == 0x6) {
+    if (memDecoder.mask == EVRAM) {
         return vram.read32(r, memDecoder);
     }
 
@@ -569,17 +568,17 @@ uint32_t loadFromAddress32(uint32_t address, bool free)
         return oamRam.read32(r, memDecoder);
     }
 
-    if (mask == 0xe || mask == 0xf) {
+    if (mask == ESRAM_L || mask == ESRAM_H) {
         return sram.read32(r, memDecoder);
     }
 
     address &= ~0xFF000000;
 
-    if (mask == 4 && address > memsizes[mask]) {
+    if (mask == EIoRAM && address > memsizes[mask]) {
         return 0;
     }
 
-    if (mask >= 16) {
+    if (mask > ESRAM_H) {
         return 0;
     }
     address = clampAddress(mask, address);
@@ -589,9 +588,7 @@ uint32_t loadFromAddress32(uint32_t address, bool free)
     if (r[15] < 0x4000) {
         result = rawLoad32(memoryLayout[mask], address - misalignment);
     } else {
-        result =
-            RORnoCond(rawLoad32(memoryLayout[mask], address - misalignment),
-                      8 * misalignment);
+        result = rawLoad32(memoryLayout[mask], address - misalignment);
     }
 
     return result;

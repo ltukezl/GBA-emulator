@@ -37,7 +37,7 @@ public:
         if (registers[TRegisters::EProgramCounter] < 0x4000) {
             return tmpResult;
         }
-        return RORnoCond(tmpResult, 8 * address.alignment16b());
+        return tmpResult;
     }
 
     uint32_t read32_impl(const Registers& registers,
@@ -58,7 +58,7 @@ public:
         if (registers[TRegisters::EProgramCounter] < 0x4000) {
             return tmpResult;
         }
-        return RORnoCond(tmpResult, 8 * address.alignment32b());
+        return tmpResult;
     }
 
     void write8_impl(const MemoryAddress address, const uint8_t value) {}

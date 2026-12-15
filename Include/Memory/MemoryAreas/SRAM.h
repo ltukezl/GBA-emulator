@@ -13,14 +13,14 @@ public:
     uint32_t read16_impl(const MemoryAddress address)
     {
         uint32_t tmpResult = m_memoryArea[address.address] * 0x101;
-        return RORnoCond(tmpResult, 8 * address.alignment16b());
+        return tmpResult;
     }
 
     uint32_t read32_impl(const Registers& registers,
                          const MemoryAddress address)
     {
         uint32_t tmpResult = m_memoryArea[address.address] * 0x1010101;
-        return RORnoCond(tmpResult, 8 * address.alignment32b());
+        return tmpResult;
     }
 
     void write8_impl(const MemoryAddress address, const uint8_t value)
