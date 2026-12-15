@@ -165,7 +165,7 @@ std::string Disassembler::read_opcodes(const uint32_t program_counter)
     uint32_t startpos = program_counter + m_relative_pc_offset;
     for (size_t i = 0; i < 20; i++) {
         output += std::format("{:x}   ", startpos);
-        const uint32_t opcode = loadFromAddress16(startpos, true);
+        const uint32_t opcode = loadFromAddress16(startpos);
         output += std::format("{:04x}      ", opcode);
         output += thumb_disassembly(startpos, opcode);
         output += '\n';

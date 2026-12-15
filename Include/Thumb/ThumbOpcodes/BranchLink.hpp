@@ -19,9 +19,7 @@ public:
     };
 
     static constexpr uint16_t mask(const uint16_t opcode)
-    {
-        return opcode & (0x1 << 11);
-    }
+    { return opcode & (0x1 << 11); }
 
     static constexpr BranchLinkOpcode fromOpcode(const uint16_t opcode)
     {
@@ -41,7 +39,7 @@ public:
 
     static auto calculateLabelAddr(const uint32_t start, const uint16_t opcode)
     {
-        const uint16_t lower = loadFromAddress16(start, true);
+        const uint16_t lower = loadFromAddress16(start);
         const auto op_h = fromOpcode(opcode);
         const auto op_l = fromOpcode(lower);
 

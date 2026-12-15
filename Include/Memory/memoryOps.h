@@ -37,9 +37,9 @@ uint8_t rawLoad8(const uint8_t* arr, const uint32_t addr);
 uint16_t rawLoad16(const uint8_t* arr, const uint32_t addr);
 uint32_t rawLoad32(const uint8_t* arr, const uint32_t addr);
 
-uint8_t loadFromAddress(uint32_t addr, const bool free = false);
-uint32_t loadFromAddress16(uint32_t addr, const bool free = false);
-uint32_t loadFromAddress32(uint32_t addr, const bool free = false);
+uint8_t loadFromAddress(const uint32_t addr);
+uint32_t loadFromAddress16(const uint32_t addr);
+uint32_t loadFromAddress32(const uint32_t addr);
 
 void writeToAddress(const uint32_t addr, const uint8_t val);
 void writeToAddress16(const uint32_t addr, const uint16_t val);

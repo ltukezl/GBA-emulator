@@ -149,7 +149,7 @@ public:
             regs[op.baseRegister] = calculated;
         }
 
-        const uint32_t loaded_value = loadOperation(load_address, false);
+        const uint32_t loaded_value = loadOperation(load_address);
 
         regs[op.destinationRegister] = loaded_value;
     }
@@ -196,7 +196,7 @@ public:
         }
         regs[op.baseRegister] = calculated;
 
-        const auto ret = loadOperation(load_address, false);
+        const auto ret = loadOperation(load_address);
         regs[op.destinationRegister] = ret;
     }
 };

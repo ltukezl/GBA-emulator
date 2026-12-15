@@ -71,7 +71,7 @@ public:
         for (size_t i = rlist_first_reg; i < 16; i++) {
             if (op.rlist & (1 << i)) {
                 internal_base_address += offset;
-                regs[i] = loadFromAddress32(internal_base_address, false);
+                regs[i] = loadFromAddress32(internal_base_address);
             }
         }
 

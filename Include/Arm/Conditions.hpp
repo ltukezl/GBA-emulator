@@ -30,9 +30,7 @@ public:
     static bool BLT(const Registers& regs) { return BMI(regs) ^ BVS(regs); }
 
     static bool BGE(const Registers& regs)
-    {
-        return ((BMI(regs) && BVS(regs)) || (BVC(regs) && BPL(regs)));
-    }
+    { return ((BMI(regs) && BVS(regs)) || (BVC(regs) && BPL(regs))); }
 
     static bool BGT(const Registers& regs) { return BNE(regs) && BGE(regs); }
 
@@ -48,8 +46,8 @@ static constexpr std::array conditionspp{
     &ConditionChecks::BLS,   &ConditionChecks::BGE, &ConditionChecks::BLT,
     &ConditionChecks::BGT,   &ConditionChecks::BLE, &ConditionChecks::noCond,
     &ConditionChecks::noCond};
-static constexpr std::array<const char*, 15> conditionspp_s = {
+static constexpr std::array<const char*, 16> conditionspp_s = {
     "BEQ", "BNE", "BCS", "BCC", "BMI", "BPL", "BVS", "BVS",
-    "BHI", "BLS", "BGE", "BLT", "BGT", "BLE", "B"};
+    "BHI", "BLS", "BGE", "BLT", "BGT", "BLE", "B",   "B"};
 
 #endif

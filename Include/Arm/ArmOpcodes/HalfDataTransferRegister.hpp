@@ -187,7 +187,7 @@ public:
             regs[op.baseRegister] = calculated;
         }
 
-        uint32_t loaded_value = loadOperation(load_address, false);
+        uint32_t loaded_value = loadOperation(load_address);
         if constexpr (c_op.signOrUnsign == 1 &&
                       c_op.HForByte == byteWord_t::EByte) {
             if (loaded_value & 0x80) { // sign bit on
@@ -253,7 +253,7 @@ public:
             calculated += 4;
         }
         regs[op.baseRegister] = calculated;
-        uint32_t loaded_value = loadOperation(load_address, false);
+        uint32_t loaded_value = loadOperation(load_address);
         if constexpr (c_op.signOrUnsign == 1 &&
                       c_op.HForByte == byteWord_t::EByte) {
             if (loaded_value & 0x80) { // sign bit on

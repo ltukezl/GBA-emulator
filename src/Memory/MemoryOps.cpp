@@ -5,7 +5,6 @@
 
 #include "Constants.h"
 #include "GBAcpu.h"
-#include "Memory/memoryMappedIO.h"
 #include "Memory/memoryOps.h"
 #include "Timer/timers.h"
 #include <Gba-Graphics/Palette/RgbaPalette.h>
@@ -327,7 +326,7 @@ void writeToAddress32(const uint32_t address, const uint32_t value)
     }
 }
 
-uint8_t loadFromAddress(uint32_t address, const bool free)
+uint8_t loadFromAddress(const uint32_t address)
 {
     const MemoryAddress memDecoder{address};
 
@@ -377,7 +376,7 @@ uint8_t loadFromAddress(uint32_t address, const bool free)
     return 0;
 }
 
-uint32_t loadFromAddress16(uint32_t address, const bool free)
+uint32_t loadFromAddress16(const uint32_t address)
 {
     const MemoryAddress memDecoder{address};
 
@@ -425,7 +424,7 @@ uint32_t loadFromAddress16(uint32_t address, const bool free)
     return 0;
 }
 
-uint32_t loadFromAddress32(uint32_t address, const bool free)
+uint32_t loadFromAddress32(const uint32_t address)
 {
     const MemoryAddress memDecoder{address};
 

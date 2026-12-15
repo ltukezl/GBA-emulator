@@ -46,9 +46,10 @@ int BLE(const Registers& reg)
 int noCond(const Registers& reg)
 { return 1; }
 
-int (*conditions[15])(const Registers& reg) = {BEQ, BNE, BCS, BCC, BMI,
+int (*conditions[16])(const Registers& reg) = {BEQ, BNE, BCS, BCC, BMI,
                                                BPL, BVS, BVC, BHI, BLS,
-                                               BGE, BLT, BGT, BLE, noCond};
-std::string conditions_s[15] = {"beq", "bne", "bcs", "bcc", "bmi",
+                                               BGE, BLT, BGT, BLE, noCond,
+                                               noCond};
+std::string conditions_s[16] = {"beq", "bne", "bcs", "bcc", "bmi",
                                 "bpl", "bvs", "bvc", "bhi", "bls",
-                                "bge", "blt", "bgt", "ble", "b"};
+                                "bge", "blt", "bgt", "ble", "b", "b"};

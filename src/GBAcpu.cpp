@@ -175,15 +175,15 @@ int main(int argc, char* args[])
     memoryInits();
 
     // const std::string game = ROOT_PATH "/TestBinaries/FuzzARM.gba";
-    //        const std::string game = ROOT_PATH "/TestBinaries/arm.gba";
+    // const std::string game = ROOT_PATH "/TestBinaries/arm.gba";
     // const std::string game =
     //    ROOT_PATH "/TestBinaries/armwrestler-gba-fixed.gba";
-    //       const std::string game = ROOT_PATH"/TestBinaries/thumb.gba";
+    //  const std::string game = ROOT_PATH "/TestBinaries/thumb.gba";
     const std::string game = ROOT_PATH "/TestBinaries/program6.bin";
-    // const std::string game = ROOT_PATH "/TestBinaries/tonc/bigmap.gba";
-    // const std::string game = ROOT_PATH "/TestBinaries/tonc/irq_demo.gba";
-    // const std::string game = ROOT_PATH "/TestBinaries/tonc/prio_demo.gba";
-    //  const std::string game = ROOT_PATH "/TestBinaries/castlevania.gba";
+    //  const std::string game = ROOT_PATH "/TestBinaries/tonc/bigmap.gba";
+    //  const std::string game = ROOT_PATH "/TestBinaries/tonc/irq_demo.gba";
+    //  const std::string game = ROOT_PATH "/TestBinaries/tonc/prio_demo.gba";
+    //   const std::string game = ROOT_PATH "/TestBinaries/castlevania.gba";
 
     readFile(game, GamePak);
     readFile("GBA.BIOS", systemROM.m_memoryArea);
@@ -199,8 +199,8 @@ int main(int argc, char* args[])
 #endif
 
         const uint32_t opCode = r.m_cpsr.thumb
-            ? loadFromAddress16(ProgramCounter, true)
-            : loadFromAddress32(ProgramCounter, true);
+            ? loadFromAddress16(ProgramCounter)
+            : loadFromAddress32(ProgramCounter);
 
         ProgramCounter += r.m_cpsr.thumb ? 2 : 4;
         if (r.m_cpsr.thumb) {
