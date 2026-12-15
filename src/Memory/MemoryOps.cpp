@@ -3,7 +3,6 @@
 #include <cstring>
 #include <vector>
 
-#include "Arm/armopcodes.h"
 #include "Constants.h"
 #include "GBAcpu.h"
 #include "Memory/memoryMappedIO.h"
@@ -64,34 +63,6 @@ std::array<unsigned char*, 16> memoryLayout = {[]() constexpr {
     return retArray;
 }()};
 
-bool isInterrupt()
-{
-    return r.m_cpsr.mode == CpuModes_t::ESUPER ||
-        r.m_cpsr.mode == CpuModes_t::EIRQ;
-}
-
-void calculateCycles(uint32_t address, bool isSequental)
-{
-    if (isSequental) {
-        if (address >= 0xC000000) {
-            cycles += WS2Second[waitStateControl->waitstate2Second];
-        } else if (address >= 0xA000000) {
-            cycles += WS1Second[waitStateControl->waitstate2Second];
-        } else if (address >= 0x8000000) {
-            cycles += WS0Second[waitStateControl->waitstate2Second];
-        }
-    } else {
-        if (address >= 0xC000000) {
-            cycles += firstAccessCycles[waitStateControl->waitstate2First];
-        } else if (address >= 0xA000000) {
-            cycles += firstAccessCycles[waitStateControl->waitstate1First];
-        } else if (address >= 0x8000000) {
-            cycles += firstAccessCycles[waitStateControl->waitstate0First];
-        }
-    }
-    previousAddress = address;
-}
-
 void rawWrite16(uint8_t* arr, uint32_t addr, uint16_t val)
 {
     uint8_t* place = &arr[addr];
@@ -138,16 +109,6 @@ bool specialWrites(uint32_t mask, uint32_t addr, uint32_t val)
                (addr == 0x102 || addr == 0x106 || addr == 0x10A ||
                 addr == 0x10D)) {
         return reloadCounter(addr, val);
-    }
-    return false;
-}
-
-template<typename T, typename res>
-bool specialReads(uint32_t addr, res& result, T func)
-{
-    if (addr >= 0x2040000 && addr <= 0x2FFFFFF) {
-        // result = func(addr - 0x40000, true);
-        // return true;
     }
     return false;
 }
@@ -200,8 +161,6 @@ void writeToAddress(uint32_t address, uint8_t value)
     MemoryAddress memDecoder{address};
     // iwram.write8(memDecoder, value);
     // return;
-    calculateCycles(memDecoder.address,
-                    (previousAddress + 1) == memDecoder.address);
 
     if (memDecoder.mask == ESystemROM_L || memDecoder.mask == ESystemROM_H) {
         systemROM.write8(memDecoder, value);
@@ -285,7 +244,6 @@ void writeToAddress(uint32_t address, uint8_t value)
 
 void writeToAddress16(uint32_t address, uint16_t value)
 {
-    calculateCycles(address, (previousAddress + 2) == address);
     MemoryAddress memDecoder{address};
     uint32_t mask = memDecoder.mask;
     address &= ~0xFF000000;
@@ -353,8 +311,6 @@ void writeToAddress16(uint32_t address, uint16_t value)
 
 void writeToAddress32(uint32_t address, uint32_t value)
 {
-    calculateCycles(address, (previousAddress + 4) == address);
-    calculateCycles(address, true);
     cycles += 1;
     MemoryAddress memDecoder{address};
     uint32_t mask = memDecoder.mask;
@@ -428,10 +384,6 @@ void writeToAddress32(uint32_t address, uint32_t value)
 
 uint8_t loadFromAddress(uint32_t address, bool free)
 {
-    if (!free) {
-        calculateCycles(address, (previousAddress + 1) == address);
-    }
-
     MemoryAddress memDecoder{address};
     uint32_t mask = memDecoder.mask;
     // return iwram.read8(memDecoder);
@@ -481,10 +433,6 @@ uint8_t loadFromAddress(uint32_t address, bool free)
 
 uint32_t loadFromAddress16(uint32_t address, bool free)
 {
-    if (!free) {
-        calculateCycles(address, (previousAddress + 2) == address);
-    }
-
     uint32_t misalignment = address & 1;
 
     MemoryAddress memDecoder{address};
@@ -534,8 +482,6 @@ uint32_t loadFromAddress16(uint32_t address, bool free)
 uint32_t loadFromAddress32(uint32_t address, bool free)
 {
     if (!free) {
-        calculateCycles(address, (previousAddress + 4) == address);
-        calculateCycles(address, true);
         cycles += 1;
     }
 
@@ -592,20 +538,6 @@ uint32_t loadFromAddress32(uint32_t address, bool free)
     }
 
     return result;
-}
-
-void PUSH(int value)
-{
-    r[SP] -= 4;
-    writeToAddress32(r[SP], value);
-}
-
-unsigned __int32 POP()
-{
-
-    int value = loadFromAddress32(r[SP]);
-    r[SP] += 4;
-    return value;
 }
 
 void memoryInits()

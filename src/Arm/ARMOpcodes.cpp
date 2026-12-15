@@ -19,14 +19,6 @@
 #include "Interrupt/interrupt.h"
 #include "Memory/memoryOps.h"
 
-uint32_t RORnoCond(uint32_t immediate, uint32_t by)
-{
-    if (by > 32) {
-        RORnoCond(immediate, by - 32);
-    }
-    return (immediate >> by) | (immediate << (32 - by));
-}
-
 static void null_func(Registers&, const uint32_t) {}
 
 static uint32_t constexpr reduce_opcode(const uint32_t opCode)
