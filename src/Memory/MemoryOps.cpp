@@ -379,12 +379,7 @@ uint8_t loadFromAddress(uint32_t address, const bool free)
 
 uint32_t loadFromAddress16(uint32_t address, const bool free)
 {
-    const uint32_t misalignment = address & 1;
-
     const MemoryAddress memDecoder{address};
-    const uint32_t mask = memDecoder.mask;
-    address &= ~0xFF000000;
-    // return iwram.read16(memDecoder);
 
     if (memDecoder.mask == ESystemROM_L || memDecoder.mask == ESystemROM_H) {
         return systemROM.read16(r, memDecoder);
@@ -396,6 +391,16 @@ uint32_t loadFromAddress16(uint32_t address, const bool free)
     if (memDecoder.mask == EInternalWorkRAM) {
         return iwram.read16(memDecoder);
     }
+
+    if (memDecoder.mask == EIoRAM) {
+        if (memDecoder.address > memsizes[memDecoder.mask]) {
+            return 0;
+        }
+        const uint16_t ret =
+            (IoRAM[memDecoder.address + 1] << 8 | IoRAM[memDecoder.address]);
+        return ret;
+    }
+
     if (memDecoder.mask == EPaletteRAM) {
         return paletteram.read16(memDecoder);
     }
@@ -407,36 +412,22 @@ uint32_t loadFromAddress16(uint32_t address, const bool free)
         return oamRam.read16(memDecoder);
     }
 
-    if (mask == ESRAM_L || mask == ESRAM_H) {
+    if (memDecoder.mask >= EGamePak1 && memDecoder.mask <= EGamePak6) {
+        const uint16_t ret = (GamePak[memDecoder.address + 1] << 8 |
+                              GamePak[memDecoder.address]);
+        return ret;
+    }
+
+    if (memDecoder.mask == ESRAM_L || memDecoder.mask == ESRAM_H) {
         return sram.read16(memDecoder);
     }
 
-    if (mask == EIoRAM && address > memsizes[mask]) {
-        return 0;
-    }
-
-    if (mask > ESRAM_H) {
-        return 0;
-    }
-
-    address = clampAddress(mask, address);
-    const uint16_t tmpResult =
-        rawLoad16(memoryLayout[mask], address - misalignment);
-
-    return tmpResult;
+    return 0;
 }
 
 uint32_t loadFromAddress32(uint32_t address, const bool free)
 {
-    if (!free) {
-        cycles += 1;
-    }
-
-    const uint32_t misalignment = address & 3;
-
     const MemoryAddress memDecoder{address};
-    const uint32_t mask = memDecoder.mask;
-    // return iwram.read32(r, memDecoder);
 
     if (memDecoder.mask == ESystemROM_L || memDecoder.mask == ESystemROM_H) {
         return systemROM.read32(r, memDecoder);
@@ -450,6 +441,17 @@ uint32_t loadFromAddress32(uint32_t address, const bool free)
         return iwram.read32(r, memDecoder);
     }
 
+    if (memDecoder.mask == EIoRAM) {
+        if (memDecoder.address > memsizes[memDecoder.mask]) {
+            return 0;
+        }
+        const uint32_t ret =
+            (IoRAM[memDecoder.address + 3] << 24 |
+             IoRAM[memDecoder.address + 2] << 16 |
+             IoRAM[memDecoder.address + 1] << 8 | IoRAM[memDecoder.address]);
+        return ret;
+    }
+
     if (memDecoder.mask == EPaletteRAM) {
         return paletteram.read32(r, memDecoder);
     }
@@ -461,30 +463,19 @@ uint32_t loadFromAddress32(uint32_t address, const bool free)
         return oamRam.read32(r, memDecoder);
     }
 
-    if (mask == ESRAM_L || mask == ESRAM_H) {
+    if (memDecoder.mask >= EGamePak1 && memDecoder.mask <= EGamePak6) {
+        const uint32_t ret = (GamePak[memDecoder.address + 3] << 24 |
+                              GamePak[memDecoder.address + 2] << 16 |
+                              GamePak[memDecoder.address + 1] << 8 |
+                              GamePak[memDecoder.address]);
+        return ret;
+    }
+
+    if (memDecoder.mask == ESRAM_L || memDecoder.mask == ESRAM_H) {
         return sram.read32(r, memDecoder);
     }
 
-    address &= ~0xFF000000;
-
-    if (mask == EIoRAM && address > memsizes[mask]) {
-        return 0;
-    }
-
-    if (mask > ESRAM_H) {
-        return 0;
-    }
-    address = clampAddress(mask, address);
-
-    uint32_t result = 0;
-
-    if (r[15] < 0x4000) {
-        result = rawLoad32(memoryLayout[mask], address - misalignment);
-    } else {
-        result = rawLoad32(memoryLayout[mask], address - misalignment);
-    }
-
-    return result;
+    return 0;
 }
 
 void memoryInits()
