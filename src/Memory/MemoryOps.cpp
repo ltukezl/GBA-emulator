@@ -330,8 +330,6 @@ void writeToAddress32(const uint32_t address, const uint32_t value)
 uint8_t loadFromAddress(uint32_t address, const bool free)
 {
     const MemoryAddress memDecoder{address};
-    const uint32_t mask = memDecoder.mask;
-    // return iwram.read8(memDecoder);
 
     if (memDecoder.mask == ESystemROM_L || memDecoder.mask == ESystemROM_H) {
         return systemROM.read8(r, memDecoder);
@@ -343,6 +341,13 @@ uint8_t loadFromAddress(uint32_t address, const bool free)
 
     if (memDecoder.mask == EInternalWorkRAM) {
         return iwram.read8(memDecoder);
+    }
+
+    if (memDecoder.mask == EIoRAM) {
+        if (memDecoder.address > memsizes[memDecoder.mask]) {
+            return 0;
+        }
+        return IoRAM[memDecoder.address];
     }
 
     if (memDecoder.mask == EPaletteRAM) {
@@ -357,23 +362,19 @@ uint8_t loadFromAddress(uint32_t address, const bool free)
         return oamRam.read8(memDecoder);
     }
 
-    if (mask == ESRAM_L || mask == ESRAM_H) {
+    if (memDecoder.mask >= EGamePak1 && memDecoder.mask <= EGamePak6) {
+        return GamePak[memDecoder.address];
+    }
+
+    if (memDecoder.mask == ESRAM_L || memDecoder.mask == ESRAM_H) {
         return sram.read8(memDecoder);
     }
 
-    address &= ~0xFF000000;
-
-    if (mask > ESRAM_H) {
+    if (memDecoder.mask > ESRAM_H) {
         return 0;
     }
 
-    if (mask == EIoRAM && address > memsizes[mask]) {
-        return 0;
-    }
-
-    address = clampAddress(mask, address);
-
-    return memoryLayout[mask][address];
+    return 0;
 }
 
 uint32_t loadFromAddress16(uint32_t address, const bool free)
