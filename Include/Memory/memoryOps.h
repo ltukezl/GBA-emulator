@@ -43,6 +43,6 @@ uint32_t loadFromAddress32(uint32_t addr, const bool free = false);
 
 void writeToAddress(const uint32_t addr, const uint8_t val);
 void writeToAddress16(const uint32_t addr, const uint16_t val);
-void writeToAddress32(uint32_t addr, const uint32_t val);
+void writeToAddress32(const uint32_t addr, const uint32_t val);
 
 void memoryInits();

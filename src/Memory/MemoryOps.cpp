@@ -183,6 +183,7 @@ void writeToAddress(const uint32_t address, const uint8_t value)
             return;
         }
         IoRAM[memDecoder.address] = value;
+        return;
     }
 
     if (memDecoder.mask == EPaletteRAM) {
@@ -241,6 +242,7 @@ void writeToAddress16(const uint32_t address, const uint16_t value)
         uint8_t* place = &IoRAM[memDecoder.address];
         const auto asU16 = reinterpret_cast<uint16_t*>(place);
         *asU16 = value;
+        return;
     }
 
     if (memDecoder.mask == EPaletteRAM) {
@@ -269,15 +271,9 @@ void writeToAddress16(const uint32_t address, const uint16_t value)
     }
 }
 
-void writeToAddress32(uint32_t address, const uint32_t value)
+void writeToAddress32(const uint32_t address, const uint32_t value)
 {
-    cycles += 1;
     const MemoryAddress memDecoder{address};
-    const uint32_t mask = memDecoder.mask;
-    address &= ~0xFF000000;
-    const uint32_t misalignment = address & 3;
-    // iwram.write32(memDecoder, value);
-    // return;
 
     if (memDecoder.mask == ESystemROM_L || memDecoder.mask == ESystemROM_H) {
         systemROM.write32(memDecoder, value);
@@ -291,6 +287,17 @@ void writeToAddress32(uint32_t address, const uint32_t value)
 
     if (memDecoder.mask == EInternalWorkRAM) {
         iwram.write32(memDecoder, value);
+        return;
+    }
+
+    if (memDecoder.mask == EIoRAM) {
+        if (memDecoder.address > memsizes[memDecoder.mask]) {
+            return;
+        }
+
+        uint8_t* place = &IoRAM[memDecoder.address];
+        const auto asU32 = reinterpret_cast<uint32_t*>(place);
+        *asU32 = value;
         return;
     }
 
@@ -314,32 +321,10 @@ void writeToAddress32(uint32_t address, const uint32_t value)
         return;
     }
 
-    if (mask == ESRAM_L || mask == ESRAM_H) {
+    if (memDecoder.mask == ESRAM_L || memDecoder.mask == ESRAM_H) {
         sram.write32(memDecoder, value);
         return;
     }
-
-    if (mask == EIoRAM && address > memsizes[mask]) {
-        return;
-    }
-
-    else if (mask == ESystemROM_L) {
-        return;
-    }
-
-    else if (mask >= EGamePak1 && mask <= EGamePak6) {
-        return;
-    }
-
-    address = clampAddress(mask, address);
-
-    if (specialWrites(mask, address, value)) {
-        return;
-    }
-
-    uint8_t* place = &(memoryLayout[mask][address - misalignment]);
-    const auto asU32 = reinterpret_cast<uint32_t*>(place);
-    *asU32 = value;
 }
 
 uint8_t loadFromAddress(uint32_t address, const bool free)
@@ -434,7 +419,8 @@ uint32_t loadFromAddress16(uint32_t address, const bool free)
     }
 
     address = clampAddress(mask, address);
-    const uint16_t tmpResult = rawLoad16(memoryLayout[mask], address - misalignment);
+    const uint16_t tmpResult =
+        rawLoad16(memoryLayout[mask], address - misalignment);
 
     return tmpResult;
 }
