@@ -158,7 +158,7 @@ void DmaIncreasing(uint32_t dmaNumber,
 
 void writeToAddress(uint32_t address, uint8_t value)
 {
-    MemoryAddress memDecoder{address};
+    const MemoryAddress memDecoder{address};
 
     if (memDecoder.mask == ESystemROM_L || memDecoder.mask == ESystemROM_H) {
         systemROM.write8(memDecoder, value);
@@ -213,12 +213,8 @@ void writeToAddress(uint32_t address, uint8_t value)
 
 void writeToAddress16(uint32_t address, uint16_t value)
 {
-    MemoryAddress memDecoder{address};
-    uint32_t mask = memDecoder.mask;
-    address &= ~0xFF000000;
-    uint32_t misalignment = address & 1;
-    // iwram.write16(memDecoder, value);
-    // return;
+    const MemoryAddress memDecoder{address};
+
     if (memDecoder.mask == ESystemROM_L || memDecoder.mask == ESystemROM_H) {
         systemROM.write16(memDecoder, value);
         return;
@@ -232,6 +228,19 @@ void writeToAddress16(uint32_t address, uint16_t value)
     if (memDecoder.mask == EInternalWorkRAM) {
         iwram.write16(memDecoder, value);
         return;
+    }
+
+    if (memDecoder.mask == EIoRAM) {
+        if (memDecoder.address > memsizes[memDecoder.mask]) {
+            return;
+        }
+        if (specialWrites(4, memDecoder.address, value)) {
+            return;
+        }
+
+        uint8_t* place = &IoRAM[memDecoder.address];
+        auto asU16 = reinterpret_cast<uint16_t*>(place);
+        *asU16 = value;
     }
 
     if (memDecoder.mask == EPaletteRAM) {
@@ -254,28 +263,10 @@ void writeToAddress16(uint32_t address, uint16_t value)
         return;
     }
 
-    if (mask == ESRAM_L || mask == ESRAM_H) {
+    if (memDecoder.mask == ESRAM_L || memDecoder.mask == ESRAM_H) {
         sram.write16(memDecoder, value);
         return;
     }
-
-    if (mask == EIoRAM && address > memsizes[mask]) {
-        return;
-    } else if (mask == ESystemROM_L) {
-        return;
-    } else if (mask >= EGamePak1 && mask <= EGamePak6) {
-        return;
-    }
-
-    address = clampAddress(mask, address);
-
-    if (specialWrites(mask, address, value)) {
-        return;
-    }
-
-    uint8_t* place = &memoryLayout[mask][address - misalignment];
-    auto asU16 = reinterpret_cast<uint16_t*>(place);
-    *asU16 = value;
 }
 
 void writeToAddress32(uint32_t address, uint32_t value)
